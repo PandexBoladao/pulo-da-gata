@@ -140,8 +140,12 @@ const DB = (() => {
 
   // ── INIT ────────────────────────────────────────────
   const init = () => {
-    if (!get(KEYS.products))    set(KEYS.products,    SEED_PRODUCTS);
-    if (!get(KEYS.collections)) set(KEYS.collections, SEED_COLLECTIONS);
+    const p = get(KEYS.products);
+    if (!p || p.length === 0) set(KEYS.products, SEED_PRODUCTS);
+    
+    const c = get(KEYS.collections);
+    if (!c || c.length === 0) set(KEYS.collections, SEED_COLLECTIONS);
+    
     if (!get(KEYS.company))     set(KEYS.company,     SEED_COMPANY);
     if (!get(KEYS.admin))       set(KEYS.admin,       SEED_ADMIN);
     if (!get(KEYS.cart))        set(KEYS.cart,        []);
