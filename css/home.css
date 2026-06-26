@@ -361,7 +361,27 @@
 
 @media (max-width: 640px) {
   .collections-grid { grid-template-columns: repeat(2, 1fr); }
-  .story-split__content { padding: 2rem 1.5rem; }
+
+  .hero__headline { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+  .hero__sub { font-size: 0.88rem; margin-bottom: var(--gap-md); }
+  .hero__ctas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero__content {
+    padding-bottom: var(--gap-lg);
+  }
+
+  .story-split__content { padding: 2rem 1.25rem; }
   .story-stats { gap: 1.5rem; flex-wrap: wrap; }
-  .hero__headline { font-size: clamp(2.6rem, 10vw, 4rem); }
+
+  .newsletter-split__image { aspect-ratio: 3/2; }
+  .newsletter-split__content { padding: 0; }
+
+  .quote-section__text { font-size: clamp(1.2rem, 5vw, 1.8rem); }
 }

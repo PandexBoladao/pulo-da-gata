@@ -242,7 +242,7 @@ function navbarHTML(activePage = '') {
     </button>
   </div>
 </div>
-<div class="mobile-menu__overlay cart-sidebar__overlay" id="cartOverlay"></div>`;
+<div class="cart-sidebar__overlay" id="cartOverlay"></div>`;
 }
 
 // ── FOOTER HTML (template) ────────────────────────────
@@ -298,6 +298,19 @@ function footerHTML() {
 // ── INIT ──────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   DB.init();
+
+  // Injeta navbar e footer nos pontos de montagem, se ainda estiverem vazios
+  // (algumas páginas como contato.html injetam com parâmetros próprios)
+  const navMount = document.getElementById('navbarMount');
+  if (navMount && !navMount.innerHTML.trim()) {
+    navMount.innerHTML = navbarHTML();
+  }
+
+  const footMount = document.getElementById('footerMount');
+  if (footMount && !footMount.innerHTML.trim()) {
+    footMount.innerHTML = footerHTML();
+  }
+
   initNavbar();
   initCartSidebar();
   initReveal();
