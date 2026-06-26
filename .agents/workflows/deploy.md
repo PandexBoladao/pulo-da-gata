@@ -24,10 +24,16 @@ Varredura obrigatória antes de qualquer push:
 
 ## Passo 2 — Confirmação de Conta (OBRIGATÓRIO)
 
-**SEMPRE perguntar antes de executar:**
-> "Confirme o deploy na conta lmlucasgouvea@gmail.com — GitHub: PandexBoladao/pulo-da-gata | Firebase: pulo-da-gata?"
+**SEMPRE usar o formato de pergunta clicável (ask_question) com as opções abaixo:**
 
-Só executar com confirmação explícita.
+Pergunta: `🚀 DEPLOY — O Pulo da Gata — Onde deseja publicar?`
+Opções:
+- ✅ GitHub + Firebase — lmlucasgouvea@gmail.com (PandexBoladao/pulo-da-gata)
+- GitHub apenas
+- Firebase apenas
+- 🚫 Cancelar deploy
+
+Só executar após o usuário selecionar uma opção. NUNCA pular essa etapa.
 
 ---
 

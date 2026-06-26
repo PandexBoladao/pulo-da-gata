@@ -25,9 +25,6 @@ const COLLECTION_GRADIENTS = {
 };
 
 function initPage() {
-  // Reset seed para garantir imagens atualizadas
-  DB.resetSeed();
-
   // Inject navbar and footer
   document.getElementById('navbarMount').innerHTML = navbarHTML('home');
   document.getElementById('footerMount').innerHTML = footerHTML();
@@ -37,6 +34,9 @@ function initPage() {
   renderFeatured();
   initParticles();
   updateStoryText();
+
+  // Iniciar reveal APÓS renderizar o conteúdo das seções
+  initReveal();
 }
 
 // ── APPLY MEDIA MANAGER IMAGES ───────────────────────
