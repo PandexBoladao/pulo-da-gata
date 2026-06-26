@@ -1,0 +1,336 @@
+/* =====================================================
+   PULO DA GATA — produto.css
+   ===================================================== */
+
+/* ── HERO SPLIT ───────────────────────────────────── */
+.produto-hero {
+  margin-top: var(--navbar-h);
+  min-height: calc(100vh - var(--navbar-h));
+}
+
+.produto-hero__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - var(--navbar-h));
+}
+
+/* Left: Info */
+.produto-hero__left {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+}
+
+.produto-collection-badge {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.produto-collection-badge a {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  transition: color var(--t-fast);
+}
+
+.produto-collection-badge a:hover { color: var(--gold); }
+.produto-collection-badge span { color: var(--text-faint); }
+
+.produto-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.produto-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+  max-width: 420px;
+}
+
+.produto-specs-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+}
+
+.produto-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.produto-spec-row__label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.produto-spec-row__value {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--text);
+  text-align: right;
+}
+
+.produto-price {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.produto-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.btn-add-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2rem;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  width: 100%;
+}
+
+.btn-add-cart:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-add-cart svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.btn-back {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color var(--t-fast);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-back:hover { color: var(--gold); }
+
+/* Right: Image */
+.produto-hero__right {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.produto-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+
+.produto-hero:hover .produto-hero__img {
+  transform: scale(1.03);
+}
+
+.produto-hero__img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #111 0%, #1a1a0a 100%);
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  color: rgba(200,146,42,0.15);
+}
+
+/* ── DIFFERENTIALS ────────────────────────────────── */
+.produto-diffs {
+  background: var(--bg-card);
+}
+
+.produto-diffs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-md);
+  text-align: center;
+}
+
+.produto-diff {
+  padding: 2.5rem 1.5rem;
+}
+
+.produto-diff__icon {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  color: var(--gold);
+}
+
+.produto-diff h4 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0.7rem;
+}
+
+.produto-diff p {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ── PRODUCT QUOTE ────────────────────────────────── */
+.produto-quote__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+}
+
+.produto-quote__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.produto-quote__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.produto-quote__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(8,8,8,0.5) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  padding: 3rem;
+}
+
+.produto-quote__text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+.produto-quote__content {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg-card);
+}
+
+.produto-quote__body {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-top: 1.5rem;
+}
+
+.produto-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.produto-tag {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--gold-border);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── SPECS TABLE ──────────────────────────────────── */
+.produto-specs__table {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.produto-specs__row {
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.produto-specs__row:first-child {
+  border-top: 1px solid var(--divider);
+}
+
+.produto-specs__key {
+  width: 160px;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.produto-specs__val {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .produto-hero__content { grid-template-columns: 1fr; }
+  .produto-hero__right { min-height: 50vw; }
+  .produto-hero__left { padding: 3rem 2rem; }
+  .produto-diffs__grid { grid-template-columns: 1fr; }
+  .produto-quote__split { grid-template-columns: 1fr; }
+  .produto-quote__content { padding: 3rem 2rem; }
+}
+
+@media (max-width: 640px) {
+  .produto-hero__left { padding: 2rem 1.25rem; }
+}

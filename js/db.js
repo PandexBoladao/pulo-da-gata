@@ -1,0 +1,340 @@
+/* =====================================================
+   PULO DA GATA — db.js
+   Camada de dados — localStorage (preparada para Firebase)
+   ===================================================== */
+
+const DB = (() => {
+  const KEYS = {
+    products:    'pdg_products',
+    collections: 'pdg_collections',
+    cart:        'pdg_cart',
+    admin:       'pdg_admin',
+    financial:   'pdg_financial',
+    company:     'pdg_company',
+    media:       'pdg_media',
+  };
+
+  // ── UTILS ──────────────────────────────────────────
+  const uid = () => `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const get = key => { try { return JSON.parse(localStorage.getItem(key)) || null; } catch { return null; } };
+  const set = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+
+  // ── SEED DATA ──────────────────────────────────────
+  const SEED_PRODUCTS = [
+    // Clássica
+    {
+      id: 'c001', collectionId: 'classica', name: 'Noir de Minuit',
+      price: 189.90, description: 'Uma fragrância que evoca a magia das noites parisienses. Notas profundas e envolventes que permanecem na memória.',
+      olfactiveFamily: 'amadeirado', notes: 'Oud, Sândalo, Âmbar Negro, Baunilha',
+      burnTime: '60–70 horas', vessel: 'Pote de Vidro Âmbar', weight: '300g',
+      featured: true, active: true, image: 'assets/images/prod_c001.jpg', imageSec: null,
+    },
+    {
+      id: 'c002', collectionId: 'classica', name: 'Rosa Imperiale',
+      price: 165.00, description: 'A essência da elegância floral. Uma rosa em plena floração, capturada para sempre.',
+      olfactiveFamily: 'floral', notes: 'Rosa Turca, Peônia, Cedro Branco, Almíscar',
+      burnTime: '55–65 horas', vessel: 'Pote de Cerâmica Branca', weight: '280g',
+      featured: true, active: true, image: 'assets/images/prod_c002.jpg', imageSec: null,
+    },
+    {
+      id: 'c003', collectionId: 'classica', name: 'Bergamota & Ouro',
+      price: 155.00, description: 'Frescor cítrico com profundidade dourada. O equilíbrio perfeito entre leveza e sofisticação.',
+      olfactiveFamily: 'citrico', notes: 'Bergamota, Limão Siciliano, Âmbar, Benjoim',
+      burnTime: '50–60 horas', vessel: 'Pote de Vidro Transparente', weight: '260g',
+      featured: false, active: true, image: 'assets/images/prod_c001.jpg', imageSec: null,
+    },
+    {
+      id: 'c004', collectionId: 'classica', name: 'Velvet Oud',
+      price: 210.00, description: 'O lendário Oud transformado em ritual sensorial. Intenso, misterioso e inesquecível.',
+      olfactiveFamily: 'oriental', notes: 'Oud, Safran, Rosa, Patchouli, Sândalo',
+      burnTime: '65–75 horas', vessel: 'Pote de Vidro Escurecido', weight: '320g',
+      featured: true, active: true, image: 'assets/images/prod_c004.jpg', imageSec: null,
+    },
+    // Lembrancinhas
+    {
+      id: 'l001', collectionId: 'lembrancinhas', name: 'Mini Cítrus',
+      price: 45.00, description: 'A fragrância perfeita para presentear. Pequena, mas com toda a essência da Pulo da Gata.',
+      olfactiveFamily: 'citrico', notes: 'Laranja Doce, Lima, Cedro',
+      burnTime: '20–25 horas', vessel: 'Mini Pote de Vidro', weight: '80g',
+      featured: true, active: true, image: 'assets/images/prod_l001.jpg', imageSec: null,
+    },
+    {
+      id: 'l002', collectionId: 'lembrancinhas', name: 'Florzinha',
+      price: 48.00, description: 'Uma pequena celebração da natureza. Ideal para casamentos, batizados e momentos especiais.',
+      olfactiveFamily: 'floral', notes: 'Jasmim, Peônia, Almíscar Branco',
+      burnTime: '22–28 horas', vessel: 'Mini Pote de Cerâmica', weight: '85g',
+      featured: true, active: true, image: 'assets/images/prod_c002.jpg', imageSec: null,
+    },
+    {
+      id: 'l003', collectionId: 'lembrancinhas', name: 'Dulce Ambar',
+      price: 52.00, description: 'Doce e acolhedor como um abraço. Perfeito para lembranças de momentos únicos.',
+      olfactiveFamily: 'oriental', notes: 'Baunilha, Âmbar, Tonka, Caramelo',
+      burnTime: '20–25 horas', vessel: 'Mini Pote Dourado', weight: '90g',
+      featured: false, active: true, image: 'assets/images/prod_l001.jpg', imageSec: null,
+    },
+    // Potes
+    {
+      id: 'p001', collectionId: 'potes', name: 'Grand Âmbar',
+      price: 245.00, description: 'O nosso maior formato, para quem quer que a experiência dure ainda mais. Uma obra de arte para o lar.',
+      olfactiveFamily: 'amadeirado', notes: 'Âmbar, Oud, Sândalo, Patchouli Escuro',
+      burnTime: '90–100 horas', vessel: 'Pote de Cerâmica Preta Artesanal', weight: '500g',
+      featured: true, active: true, image: 'assets/images/col_potes.jpg', imageSec: null,
+    },
+    {
+      id: 'p002', collectionId: 'potes', name: 'Terra Cotta',
+      price: 195.00, description: 'A rusticidade do barro encontra a sofisticação das notas aromáticas mais nobres.',
+      olfactiveFamily: 'amadeirado', notes: 'Vetiver, Patchouli, Cedro, Terra Molhada',
+      burnTime: '75–85 horas', vessel: 'Pote de Cerâmica Terracota', weight: '400g',
+      featured: false, active: true, image: 'assets/images/col_potes.jpg', imageSec: null,
+    },
+    // Natal
+    {
+      id: 'n001', collectionId: 'natal', name: 'Noite de Neve',
+      price: 175.00, description: 'O Natal em estado puro. Canela, cravo e notas aquáticas que evocam noites frias e aconchegantes.',
+      olfactiveFamily: 'oriental', notes: 'Canela, Cravo, Pinho, Almíscar Aquático, Baunilha',
+      burnTime: '60–70 horas', vessel: 'Pote de Vidro com Tampa Dourada', weight: '300g',
+      featured: true, active: true, image: 'assets/images/col_natal.jpg', imageSec: null,
+    },
+    {
+      id: 'n002', collectionId: 'natal', name: 'Resina de Ouro',
+      price: 190.00, description: 'Incenso e mirra reimaginados para o Natal contemporâneo. Um presente de luxo.',
+      olfactiveFamily: 'oriental', notes: 'Incenso, Mirra, Âmbar, Ouro Líquido',
+      burnTime: '65–75 horas', vessel: 'Pote de Vidro Dourado Fosco', weight: '320g',
+      featured: true, active: true, image: 'assets/images/col_natal.jpg', imageSec: null,
+    },
+  ];
+
+  const SEED_COLLECTIONS = [
+    { id: 'classica',      name: 'Clássica',      description: 'Fragrâncias atemporais de luxo',        image: 'assets/images/col_classica.jpg',      active: true },
+    { id: 'lembrancinhas', name: 'Lembrancinhas', description: 'Pequenos presentes, grandes memórias',   image: 'assets/images/col_lembrancinhas.jpg', active: true },
+    { id: 'potes',         name: 'Potes',         description: 'Arte artesanal em cerâmica',             image: 'assets/images/col_potes.jpg',         active: true },
+    { id: 'natal',         name: 'Natal',         description: 'Edição especial de fim de ano',          image: 'assets/images/col_natal.jpg',         active: true },
+  ];
+
+  // Slots de mídia do site — chave → label legível
+  const MEDIA_SLOTS = [
+    { key: 'hero_bg',       label: 'Hero — Imagem de Fundo',       page: 'Home',          ratio: '16:9' },
+    { key: 'story_bg',      label: 'Nossa História — Foto Lateral', page: 'Home',          ratio: '4:5' },
+    { key: 'newsletter_bg', label: 'Newsletter — Foto Lateral',     page: 'Home',          ratio: '4:5' },
+    { key: 'col_classica',  label: 'Capa — Coleção Clássica',       page: 'Coleções',      ratio: '3:4' },
+    { key: 'col_lembrancinhas', label: 'Capa — Lembrancinhas',      page: 'Coleções',      ratio: '3:4' },
+    { key: 'col_potes',     label: 'Capa — Coleção Potes',          page: 'Coleções',      ratio: '3:4' },
+    { key: 'col_natal',     label: 'Capa — Coleção Natal',          page: 'Coleções',      ratio: '3:4' },
+  ];
+
+  const SEED_COMPANY = {
+    name: 'Pulo da Gata',
+    tagline: 'Onde a Luz encontra o Legado',
+    email: 'contato@pulodagata.com.br',
+    phone: '(00) 00000-0000',
+    instagram: '@pulodagata',
+    story: 'Nascida da paixão pelo artesanato e pela arte olfativa, a Pulo da Gata é um ateliê dedicado à criação de velas aromáticas únicas. Cada peça é feita à mão com ingredientes selecionados, combinando técnicas tradicionais com fragrâncias contemporâneas para criar experiências sensoriais inesquecíveis.',
+    founded: '2024',
+  };
+
+  const SEED_ADMIN = {
+    username: 'admin',
+    passwordHash: btoa('admin'),
+    loggedIn: false,
+  };
+
+  // ── INIT ────────────────────────────────────────────
+  const init = () => {
+    if (!get(KEYS.products))    set(KEYS.products,    SEED_PRODUCTS);
+    if (!get(KEYS.collections)) set(KEYS.collections, SEED_COLLECTIONS);
+    if (!get(KEYS.company))     set(KEYS.company,     SEED_COMPANY);
+    if (!get(KEYS.admin))       set(KEYS.admin,       SEED_ADMIN);
+    if (!get(KEYS.cart))        set(KEYS.cart,        []);
+    if (!get(KEYS.financial))   set(KEYS.financial,   { suppliers: [], materials: [], productCosts: [] });
+    if (!get(KEYS.media))       set(KEYS.media,       {});
+  };
+
+  const resetSeed = () => {
+    set(KEYS.products,    SEED_PRODUCTS);
+    set(KEYS.collections, SEED_COLLECTIONS);
+    set(KEYS.company,     SEED_COMPANY);
+    set(KEYS.cart,        []);
+    console.log('[PDG] Seed data resetado.');
+  };
+
+  // ── PRODUCTS ───────────────────────────────────────
+  const products = {
+    all:           () => get(KEYS.products) || [],
+    active:        () => products.all().filter(p => p.active !== false),
+    byCollection:  col => products.active().filter(p => p.collectionId === col),
+    byCollectionAll: col => products.all().filter(p => p.collectionId === col),
+    byId:          id => products.all().find(p => p.id === id) || null,
+    featured:      () => products.active().filter(p => p.featured),
+    byFamily:      family => family === 'todos' ? products.active() : products.active().filter(p => p.olfactiveFamily === family),
+    save: product => {
+      const all = products.all();
+      const idx = all.findIndex(p => p.id === product.id);
+      if (idx >= 0) all[idx] = product;
+      else all.push({ ...product, id: uid() });
+      set(KEYS.products, all);
+    },
+    remove: id => set(KEYS.products, products.all().filter(p => p.id !== id)),
+    toggleActive: id => {
+      const p = products.byId(id);
+      if (p) { p.active = !p.active; products.save(p); }
+    },
+  };
+
+  // ── COLLECTIONS ────────────────────────────────────
+  const collections = {
+    all:    ()  => get(KEYS.collections) || SEED_COLLECTIONS,
+    active: ()  => collections.all().filter(c => c.active !== false),
+    byId:   id  => collections.all().find(c => c.id === id) || null,
+    mediaSlots: () => MEDIA_SLOTS,
+    save: col => {
+      const all = collections.all();
+      const idx = all.findIndex(c => c.id === col.id);
+      if (idx >= 0) all[idx] = col;
+      else {
+        // gera slug a partir do nome
+        const slug = col.name
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '_')
+          .replace(/^_|_$/g, '');
+        all.push({ ...col, id: col.id || slug || uid() });
+      }
+      set(KEYS.collections, all);
+    },
+    remove: id => set(KEYS.collections, collections.all().filter(c => c.id !== id)),
+    toggleActive: id => {
+      const c = collections.byId(id);
+      if (c) { c.active = !c.active; collections.save(c); }
+    },
+  };
+
+  // ── MEDIA MANAGER ──────────────────────────────────
+  const media = {
+    all:      ()    => get(KEYS.media) || {},
+    get:      key   => (get(KEYS.media) || {})[key] || null,
+    set:      (key, dataUrl) => {
+      const m = media.all();
+      m[key] = dataUrl;
+      set(KEYS.media, m);
+    },
+    remove:   key   => {
+      const m = media.all();
+      delete m[key];
+      set(KEYS.media, m);
+    },
+    slots:    ()    => MEDIA_SLOTS,
+    // Retorna src resolvida: media manager > fallback estático
+    resolve:  (key, fallback) => media.get(key) || fallback || null,
+  };
+
+  // ── CART ───────────────────────────────────────────
+  const cart = {
+    items: () => get(KEYS.cart) || [],
+    count: () => cart.items().reduce((sum, i) => sum + i.quantity, 0),
+    total: () => cart.items().reduce((sum, item) => {
+      const product = products.byId(item.productId);
+      return sum + (product ? product.price * item.quantity : 0);
+    }, 0),
+    add: productId => {
+      const items = cart.items();
+      const idx = items.findIndex(i => i.productId === productId);
+      if (idx >= 0) items[idx].quantity += 1;
+      else items.push({ productId, quantity: 1 });
+      set(KEYS.cart, items);
+      window.dispatchEvent(new CustomEvent('cartUpdated'));
+    },
+    remove: productId => {
+      set(KEYS.cart, cart.items().filter(i => i.productId !== productId));
+      window.dispatchEvent(new CustomEvent('cartUpdated'));
+    },
+    updateQty: (productId, qty) => {
+      const items = cart.items();
+      const idx = items.findIndex(i => i.productId === productId);
+      if (idx >= 0) {
+        if (qty <= 0) items.splice(idx, 1);
+        else items[idx].quantity = qty;
+      }
+      set(KEYS.cart, items);
+      window.dispatchEvent(new CustomEvent('cartUpdated'));
+    },
+    clear: () => { set(KEYS.cart, []); window.dispatchEvent(new CustomEvent('cartUpdated')); },
+  };
+
+  // ── COMPANY ────────────────────────────────────────
+  const company = {
+    get:  ()     => get(KEYS.company) || SEED_COMPANY,
+    save: data   => set(KEYS.company, { ...company.get(), ...data }),
+  };
+
+  // ── ADMIN ──────────────────────────────────────────
+  const admin = {
+    checkPassword: (user, pwd) => {
+      const a = get(KEYS.admin) || SEED_ADMIN;
+      return user === a.username && btoa(pwd) === a.passwordHash;
+    },
+    isLoggedIn: () => sessionStorage.getItem('pdg_admin_session') === 'true',
+    login:      () => sessionStorage.setItem('pdg_admin_session', 'true'),
+    logout:     () => sessionStorage.removeItem('pdg_admin_session'),
+  };
+
+  // ── FINANCIAL ──────────────────────────────────────
+  const financial = {
+    get: () => get(KEYS.financial) || { suppliers: [], materials: [], productCosts: [] },
+    suppliers: {
+      all: () => financial.get().suppliers,
+      save: supplier => {
+        const f = financial.get();
+        const idx = f.suppliers.findIndex(s => s.id === supplier.id);
+        if (idx >= 0) f.suppliers[idx] = supplier;
+        else f.suppliers.push({ ...supplier, id: uid() });
+        set(KEYS.financial, f);
+      },
+      remove: id => {
+        const f = financial.get();
+        f.suppliers = f.suppliers.filter(s => s.id !== id);
+        set(KEYS.financial, f);
+      },
+    },
+    materials: {
+      all: () => financial.get().materials,
+      save: material => {
+        const f = financial.get();
+        const idx = f.materials.findIndex(m => m.id === material.id);
+        if (idx >= 0) f.materials[idx] = material;
+        else f.materials.push({ ...material, id: uid() });
+        set(KEYS.financial, f);
+      },
+      remove: id => {
+        const f = financial.get();
+        f.materials = f.materials.filter(m => m.id !== id);
+        set(KEYS.financial, f);
+      },
+    },
+    costs: {
+      all:       () => financial.get().productCosts,
+      byProduct: productId => financial.get().productCosts.filter(c => c.productId === productId),
+      save: cost => {
+        const f = financial.get();
+        const idx = f.productCosts.findIndex(c => c.id === cost.id);
+        if (idx >= 0) f.productCosts[idx] = cost;
+        else f.productCosts.push({ ...cost, id: uid() });
+        set(KEYS.financial, f);
+      },
+      remove: id => {
+        const f = financial.get();
+        f.productCosts = f.productCosts.filter(c => c.id !== id);
+        set(KEYS.financial, f);
+      },
+      totalForProduct: productId =>
+        financial.costs.byProduct(productId).reduce((sum, c) => sum + (c.totalCost || 0), 0),
+      marginForProduct: productId => {
+        const product = products.byId(productId);
+        if (!product) return 0;
+        const cost = financial.costs.totalForProduct(productId);
+        return cost > 0 ? ((product.price - cost) / product.price * 100).toFixed(1) : null;
+      },
+    },
+  };
+
+  return { init, resetSeed, products, collections, media, cart, company, admin, financial };
+})();

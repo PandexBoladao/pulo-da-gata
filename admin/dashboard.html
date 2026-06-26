@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Pulo da Gata Admin</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo">
+        <img src="../assets/logo/logo.png" alt="Pulo da Gata" onerror="this.style.display='none'">
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav__item active" data-tab="produtos">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Produtos
+        </button>
+        <button class="admin-nav__item" data-tab="colecoes">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Coleções
+        </button>
+        <button class="admin-nav__item" data-tab="midia">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Mídia
+        </button>
+        <button class="admin-nav__item" data-tab="fornecedores">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          Fornecedores
+        </button>
+        <button class="admin-nav__item" data-tab="materiais">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          Materiais
+        </button>
+        <button class="admin-nav__item" data-tab="financeiro">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Financeiro
+        </button>
+        <button class="admin-nav__item" data-tab="empresa">
+          <svg class="admin-nav__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Empresa
+        </button>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a href="../index.html" class="admin-link">← Ver Site</a>
+        <button onclick="handleLogout()" class="admin-link" style="color:#c0392b;">Sair</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+      <!-- ═══ TAB: PRODUTOS ═══ -->
+      <div class="admin-tab active" id="tab-produtos">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Produtos</h1>
+            <p class="admin-sub">Gerencie o catálogo completo de velas</p>
+          </div>
+          <button class="btn btn-gold" onclick="openProductModal()">+ Novo Produto</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="produtosTable">
+            <thead>
+              <tr>
+                <th>Produto</th><th>Coleção</th><th>Família</th>
+                <th>Preço</th><th>Custo</th><th>Margem</th><th>Destaque</th><th>Ativo</th><th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="produtosTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: COLEÇÕES ═══ -->
+      <div class="admin-tab" id="tab-colecoes">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Coleções</h1>
+            <p class="admin-sub">Crie e gerencie as coleções do catálogo</p>
+          </div>
+          <button class="btn btn-gold" onclick="openCollectionModal()">+ Nova Coleção</button>
+        </div>
+        <div id="colecoesGrid" class="colecoes-grid"></div>
+      </div>
+
+      <!-- ═══ TAB: MÍDIA ═══ -->
+      <div class="admin-tab" id="tab-midia">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Gerenciador de Mídia</h1>
+            <p class="admin-sub">Substitua qualquer imagem do site — proporções preservadas automaticamente</p>
+          </div>
+        </div>
+
+        <!-- Seção: Páginas institucionais -->
+        <div class="media-section">
+          <h2 class="media-section__title">Páginas Institucionais</h2>
+          <div class="media-grid" id="mediaGridPages"></div>
+        </div>
+
+        <!-- Seção: Capas de Coleção -->
+        <div class="media-section">
+          <h2 class="media-section__title">Capas de Coleção</h2>
+          <div class="media-grid" id="mediaGridCollections"></div>
+        </div>
+
+        <!-- Seção: Fotos de Produto -->
+        <div class="media-section">
+          <h2 class="media-section__title">Fotos de Produto</h2>
+          <p class="admin-sub" style="margin-bottom:1.5rem;">Foto principal e foto secundária (detalhe) para cada vela</p>
+          <div class="media-grid" id="mediaGridProducts"></div>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: FORNECEDORES ═══ -->
+      <div class="admin-tab" id="tab-fornecedores">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Fornecedores</h1>
+            <p class="admin-sub">Cadastro de fornecedores de insumos</p>
+          </div>
+          <button class="btn btn-gold" onclick="openSupplierModal()">+ Novo Fornecedor</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Nome</th><th>Contato</th><th>E-mail</th><th>Categoria</th><th>Ações</th></tr></thead>
+            <tbody id="fornecedoresBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: MATERIAIS ═══ -->
+      <div class="admin-tab" id="tab-materiais">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Materiais & Custos</h1>
+            <p class="admin-sub">Controle de insumos e custo por material</p>
+          </div>
+          <button class="btn btn-gold" onclick="openMaterialModal()">+ Novo Material</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Material</th><th>Unidade</th><th>Custo Unitário</th><th>Fornecedor</th><th>Ações</th></tr></thead>
+            <tbody id="materiaisBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: FINANCEIRO ═══ -->
+      <div class="admin-tab" id="tab-financeiro">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Financeiro</h1>
+            <p class="admin-sub">Visão geral de custos, receitas e margens</p>
+          </div>
+        </div>
+        <div class="financeiro-cards" id="financeiroCards"></div>
+        <div class="admin-table-wrap" style="margin-top:2rem;">
+          <h3 class="admin-section-title">Rentabilidade por Produto</h3>
+          <table class="admin-table">
+            <thead><tr><th>Produto</th><th>Preço Venda</th><th>Custo Total</th><th>Lucro</th><th>Margem %</th></tr></thead>
+            <tbody id="financeiroBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: EMPRESA ═══ -->
+      <div class="admin-tab" id="tab-empresa">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-title">Configurações da Empresa</h1>
+            <p class="admin-sub">Informações exibidas no site</p>
+          </div>
+        </div>
+        <div class="admin-form-wrap">
+          <form id="empresaForm" onsubmit="saveEmpresa(event)">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label class="form-label">Nome da Empresa</label>
+                <input type="text" class="admin-input" id="eNome">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Slogan</label>
+                <input type="text" class="admin-input" id="eTagline">
+              </div>
+              <div class="form-group">
+                <label class="form-label">E-mail</label>
+                <input type="email" class="admin-input" id="eEmail">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telefone</label>
+                <input type="tel" class="admin-input" id="ePhone">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Instagram</label>
+                <input type="text" class="admin-input" id="eInstagram">
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label class="form-label">Nossa História (texto do site)</label>
+              <textarea class="admin-input admin-textarea" id="eStory" rows="5"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold-fill" style="margin-top:1.5rem;">Salvar Alterações</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div class="admin-modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="admin-modal" id="adminModal">
+    <button class="admin-modal__close" onclick="closeModal()">✕</button>
+    <div class="admin-modal__content" id="modalContent"></div>
+  </div>
+
+  <script src="../js/db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

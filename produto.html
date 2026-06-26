@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto — Pulo da Gata</title>
+  <meta name="description" content="Detalhes do produto - Pulo da Gata">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/produto.css">
+</head>
+<body>
+  <div id="navbarMount"></div>
+
+  <!-- PRODUCT HERO SPLIT -->
+  <section class="produto-hero" id="produtoHero">
+    <div class="produto-hero__content">
+      <div class="produto-hero__left" id="produtoLeft">
+        <!-- injected via JS -->
+      </div>
+      <div class="produto-hero__right" id="produtoRight">
+        <!-- injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIALS -->
+  <section class="produto-diffs section-sm">
+    <div class="container">
+      <div class="produto-diffs__grid">
+        <div class="produto-diff reveal">
+          <div class="produto-diff__icon">✦</div>
+          <h4>Eticamente Sourced</h4>
+          <p>Ingredientes selecionados com responsabilidade, respeitando produtores e o meio ambiente.</p>
+        </div>
+        <div class="produto-diff reveal">
+          <div class="produto-diff__icon">🕯️</div>
+          <h4>Feito à Mão</h4>
+          <p>Cada vela é elaborada individualmente em nosso ateliê, com atenção a cada detalhe.</p>
+        </div>
+        <div class="produto-diff reveal">
+          <div class="produto-diff__icon">◈</div>
+          <h4>Blend Puro</h4>
+          <p>Uma mistura exclusiva de ceras naturais e óleos essenciais premium para queima limpa e duradoura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT QUOTE -->
+  <section class="produto-quote" id="produtoQuote" style="display:none;">
+    <div class="produto-quote__split">
+      <div class="produto-quote__image">
+        <img id="produtoQuoteImg" src="" alt="">
+        <div class="produto-quote__overlay">
+          <blockquote class="produto-quote__text" id="produtoQuoteText"></blockquote>
+        </div>
+      </div>
+      <div class="produto-quote__content reveal">
+        <p class="t-subtitle">A Experiência</p>
+        <p class="produto-quote__body" id="produtoQuoteBody"></p>
+        <div class="produto-tags" id="produtoTags"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIFICATIONS -->
+  <section class="produto-specs section-sm">
+    <div class="container">
+      <h2 class="t-subtitle" style="text-align:center; margin-bottom:2.5rem;">Especificações</h2>
+      <div class="produto-specs__table" id="produtoSpecs">
+        <!-- injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="section" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="t-subtitle">Você também pode gostar</p>
+          <h2 class="t-headline" style="margin-top:.5rem;">Outras Peças</h2>
+        </div>
+        <a href="catalogo.html" class="btn btn-ghost">Ver Catálogo →</a>
+      </div>
+      <div class="grid-3" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <div id="footerMount"></div>
+
+  <script src="libs/jspdf.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/produto.js"></script>
+</body>
+</html>

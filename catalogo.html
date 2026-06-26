@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Pulo da Gata</title>
+  <meta name="description" content="Explore o catálogo completo de velas aromáticas artesanais da Pulo da Gata. Coleção Clássica, Lembrancinhas, Potes e Natal.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+</head>
+<body>
+
+  <div id="navbarMount"></div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" id="catalogHero">
+    <div class="page-hero__bg" id="heroBackground"></div>
+    <div class="container">
+      <div class="page-hero__content">
+        <p class="t-subtitle" id="heroLabel">Catálogo</p>
+        <h1 class="t-headline" id="heroTitle">Todas as Coleções</h1>
+        <p class="t-body" id="heroDesc" style="max-width:500px; margin-top:1rem;">
+          Fragrâncias únicas, feitas à mão com ingredientes nobres.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG BODY -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Collection Tabs -->
+      <div class="collection-tabs" id="collectionTabs">
+        <button class="collection-tab active" data-col="todos">Todas</button>
+        <button class="collection-tab" data-col="classica">Clássica</button>
+        <button class="collection-tab" data-col="lembrancinhas">Lembrancinhas</button>
+        <button class="collection-tab" data-col="potes">Potes</button>
+        <button class="collection-tab" data-col="natal">Natal</button>
+      </div>
+
+      <!-- Olfactive Family Filters -->
+      <div class="filters" id="familyFilters">
+        <button class="filter-chip active" data-family="todos">Todas</button>
+        <button class="filter-chip" data-family="citrico">Cítrico</button>
+        <button class="filter-chip" data-family="floral">Floral</button>
+        <button class="filter-chip" data-family="amadeirado">Amadeirado</button>
+        <button class="filter-chip" data-family="oriental">Oriental</button>
+        <button class="filter-chip" data-family="couro">Couro</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid-3" id="productGrid">
+        <!-- injected via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <p class="t-title" style="opacity:.4">Nenhum produto encontrado</p>
+        <p class="t-body" style="margin-top:.5rem">Tente outro filtro</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footerMount"></div>
+
+  <script src="libs/jspdf.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

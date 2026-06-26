@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulo da Gata — Velas Aromáticas Artesanais de Luxo</title>
+  <meta name="description" content="Descubra o universo das velas aromáticas artesanais de luxo da Pulo da Gata. Fragrâncias únicas, feitas à mão com ingredientes nobres.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- NAVBAR + MOBILE MENU + CART (injetado via JS) -->
+  <div id="navbarMount"></div>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__bg"></div>
+    <div class="hero__particles" id="heroParticles"></div>
+
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__label">
+          <span class="t-subtitle">Ateliê Artesanal</span>
+        </div>
+        <h1 class="hero__headline animate-fade-up">
+          Onde a <em>Luz</em><br>encontra o<br>Legado
+        </h1>
+        <p class="hero__sub animate-fade-up" style="animation-delay:.15s">
+          Fragrâncias exclusivas, feitas à mão, que transformam cada ambiente
+          em uma experiência sensorial única e inesquecível.
+        </p>
+        <div class="hero__ctas animate-fade-up" style="animation-delay:.3s">
+          <a href="catalogo.html" class="btn btn-gold">Explorar Coleções</a>
+          <a href="#historia" class="btn btn-ghost">Nossa História →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>Rolar</span>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- ══════════════ COLEÇÕES ══════════════ -->
+  <section class="collections-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__left">
+          <p class="t-subtitle">Nossas Coleções</p>
+          <h2 class="t-headline">Cada Chama, uma História</h2>
+        </div>
+        <a href="catalogo.html" class="btn btn-ghost">Ver Todas →</a>
+      </div>
+    </div>
+    <div class="collections-grid" id="collectionsGrid">
+      <!-- injetado via JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════ DESTAQUE DE PRODUTOS ══════════════ -->
+  <section class="featured-section section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__left">
+          <p class="t-subtitle">Mais Desejados</p>
+          <h2 class="t-headline">Curadoria da Semana</h2>
+        </div>
+        <a href="catalogo.html" class="btn btn-ghost">Catálogo Completo →</a>
+      </div>
+      <div class="grid-3" id="featuredGrid">
+        <!-- injetado via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ NOSSA HISTÓRIA ══════════════ -->
+  <section class="story-section" id="historia">
+    <div class="story-split">
+      <div class="story-split__image">
+        <img src="assets/images/story.jpg" alt="Ateliê Pulo da Gata"
+          onerror="this.parentElement.style.background='linear-gradient(135deg,#111 0%,#1a1a0a 100%)'">
+        <div class="story-split__image-overlay"></div>
+      </div>
+      <div class="story-split__content reveal">
+        <p class="story-split__label">Nossa História</p>
+        <h2 class="story-split__headline" id="storyHeadline">A Arte do Silêncio<br>e da Chama</h2>
+        <p class="story-split__text" id="storyText">
+          Nascida da paixão pelo artesanato e pela arte olfativa, a Pulo da Gata é um ateliê
+          dedicado à criação de velas aromáticas únicas. Cada peça é feita à mão com ingredientes
+          selecionados, combinando técnicas tradicionais com fragrâncias contemporâneas para criar
+          experiências sensoriais inesquecíveis.
+        </p>
+        <div class="story-stats">
+          <div class="story-stat">
+            <p class="story-stat__value">100%</p>
+            <p class="story-stat__label">Artesanal</p>
+          </div>
+          <div class="story-stat">
+            <p class="story-stat__value">4</p>
+            <p class="story-stat__label">Coleções</p>
+          </div>
+          <div class="story-stat">
+            <p class="story-stat__value">∞</p>
+            <p class="story-stat__label">Memórias</p>
+          </div>
+        </div>
+        <div style="margin-top: 2.5rem;">
+          <a href="contato.html" class="btn btn-gold">Fale Conosco</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CITAÇÃO ══════════════ -->
+  <section class="quote-section section">
+    <div class="quote-section__watermark" aria-hidden="true">ATELIER</div>
+    <div class="container">
+      <div class="reveal">
+        <div class="quote-section__icon">"</div>
+        <p class="quote-section__text">
+          Uma vela é o pequeno sol que levamos para dentro de casa.
+          Ela não apenas ilumina o quarto, mas aquece a alma e evoca
+          memórias que o tempo nunca apaga.
+        </p>
+        <p class="quote-section__author">— Fundadora, Pulo da Gata</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ DIFERENCIAIS ══════════════ -->
+  <section class="section" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="grid-3" style="gap: var(--gap-lg);">
+        <div class="reveal" style="text-align:center; padding: var(--gap-md) 0;">
+          <div style="font-size:2rem; margin-bottom:1rem;">🕯️</div>
+          <h3 class="t-title" style="margin-bottom:.8rem;">Feito à Mão</h3>
+          <p class="t-body">Cada vela é individualmente elaborada em nosso ateliê, garantindo qualidade e unicidade em cada peça.</p>
+        </div>
+        <div class="reveal" style="text-align:center; padding: var(--gap-md) 0;">
+          <div style="font-size:2rem; margin-bottom:1rem;">✦</div>
+          <h3 class="t-title" style="margin-bottom:.8rem;">Ingredientes Nobres</h3>
+          <p class="t-body">Selecionamos apenas os melhores ingredientes: ceras naturais, fragrâncias premium e potes artesanais exclusivos.</p>
+        </div>
+        <div class="reveal" style="text-align:center; padding: var(--gap-md) 0;">
+          <div style="font-size:2rem; margin-bottom:1rem;">🌿</div>
+          <h3 class="t-title" style="margin-bottom:.8rem;">Consciência</h3>
+          <p class="t-body">Produção responsável, embalagens sustentáveis e potes reutilizáveis. O luxo que respeita o planeta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ NEWSLETTER ══════════════ -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-split reveal">
+        <div class="newsletter-split__image">
+          <img src="assets/images/newsletter.jpg" alt="Ouro Líquido"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#1a1200 0%,#0a0800 100%)'">
+        </div>
+        <div class="newsletter-split__content">
+          <p class="t-subtitle">Acesso Exclusivo</p>
+          <h2 class="t-headline" style="margin: 1rem 0 0.5rem;">Receba os Segredos<br>do Ateliê</h2>
+          <p class="t-body" style="margin-top:1rem;">
+            Seja o primeiro a descobrir novas coleções, edições limitadas e eventos especiais da Pulo da Gata.
+          </p>
+          <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" class="newsletter-input" placeholder="Seu E-mail" required>
+            <button type="submit" class="btn btn-gold" style="align-self:flex-start; margin-top:.5rem;">
+              Inscrever-se →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (injetado via JS) -->
+  <div id="footerMount"></div>
+
+  <!-- SCRIPTS -->
+  <script src="libs/jspdf.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

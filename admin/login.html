@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Pulo da Gata</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: radial-gradient(ellipse at center, rgba(200,146,42,0.05) 0%, var(--bg) 60%); }
+
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      padding: var(--gap-lg) var(--gap-md);
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      text-align: center;
+    }
+
+    .login-logo {
+      height: 72px;
+      margin: 0 auto 2rem;
+      filter: invert(1) hue-rotate(180deg);
+      mix-blend-mode: screen;
+    }
+
+    .login-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-field { margin-bottom: 1.2rem; }
+
+    .login-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--text-faint);
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      letter-spacing: 0.08em;
+    }
+
+    .login-input:focus { border-color: var(--gold); }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .login-btn:hover { background: var(--gold-light); }
+
+    .login-error {
+      color: #c0392b;
+      font-size: 0.78rem;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    .login-back {
+      display: block;
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      transition: color 0.2s;
+    }
+
+    .login-back:hover { color: var(--gold); }
+
+    .login-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold-border);
+      margin: 0 auto 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box animate-fade-up">
+    <img class="login-logo" src="../assets/logo/logo.png" alt="Pulo da Gata"
+      onerror="this.style.display='none'">
+
+    <div class="login-divider"></div>
+
+    <h1 class="login-title">Área Restrita</h1>
+    <p class="login-subtitle">Acesso exclusivo ao painel</p>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="login-field">
+        <label class="login-label" for="loginUser">Usuário</label>
+        <input type="text" class="login-input" id="loginUser"
+          placeholder="admin" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label class="login-label" for="loginPwd">Senha</label>
+        <input type="password" class="login-input" id="loginPwd"
+          placeholder="••••••••" autocomplete="off">
+      </div>
+      <button type="submit" class="login-btn">Entrar →</button>
+      <p class="login-error" id="loginError">Usuário ou senha incorretos.</p>
+    </form>
+
+    <a href="../index.html" class="login-back">← Voltar ao Site</a>
+  </div>
+
+  <script src="../js/db.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Força reset do admin seed para garantir credenciais atualizadas
+      localStorage.removeItem('pdg_admin');
+      DB.init();
+      if (DB.admin.isLoggedIn()) window.location.href = 'dashboard.html';
+    });
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pwd  = document.getElementById('loginPwd').value;
+      const err  = document.getElementById('loginError');
+
+      if (DB.admin.checkPassword(user, pwd)) {
+        DB.admin.login();
+        window.location.href = 'dashboard.html';
+      } else {
+        err.style.display = 'block';
+        document.getElementById('loginPwd').value = '';
+        document.getElementById('loginPwd').focus();
+      }
+    }
+  </script>
+</body>
+</html>
