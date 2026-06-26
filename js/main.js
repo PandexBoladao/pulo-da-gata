@@ -138,18 +138,23 @@ function showToast(msg, duration = 2800) {
 
 // ── REVEAL ON SCROLL ──────────────────────────────────
 function initReveal() {
-  const els = document.querySelectorAll('.reveal');
+  const els = document.querySelectorAll('.reveal:not(.observing)');
   if (!els.length) return;
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
+    let delayIndex = 0;
+    entries.forEach((e) => {
       if (e.isIntersecting) {
-        e.target.style.transitionDelay = `${i * 0.08}s`;
+        e.target.style.transitionDelay = `${delayIndex * 0.08}s`;
         e.target.classList.add('visible');
         observer.unobserve(e.target);
+        delayIndex++;
       }
     });
   }, { threshold: 0.1 });
-  els.forEach(el => observer.observe(el));
+  els.forEach(el => {
+    el.classList.add('observing');
+    observer.observe(el);
+  });
 }
 
 // ── IMAGE PLACEHOLDER ─────────────────────────────────
