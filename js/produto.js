@@ -22,6 +22,11 @@ function initProductPage() {
   if (!product) { window.location.href = 'catalogo.html'; return; }
 
   document.title = `${product.name} — Pulo da Gata`;
+  
+  if (product.collectionId === 'natal') {
+    window.applyNatalTheme();
+  }
+
   renderHero(product);
   renderSpecs(product);
   renderRelated(product);

@@ -283,7 +283,16 @@ function navbarHTML(activePage = '') {
     </button>
   </div>
 </div>
-<div class="cart-sidebar__overlay" id="cartOverlay"></div>`;
+<div class="cart-sidebar__overlay" id="cartOverlay"></div>
+`;
+}
+
+// ── THEME HELPER ──────────────────────────────────────
+window.applyNatalTheme = function() {
+  const logoImg = document.querySelector('.navbar__logo img');
+  if (logoImg) {
+    logoImg.src = 'assets/logo/logo_natal.png';
+  }
 }
 
 // ── FOOTER HTML (template) ────────────────────────────

@@ -27,6 +27,9 @@ function initCatalogPage() {
   const col    = params.get('col');
   if (col && COLLECTION_NAMES[col]) {
     activeCollection = col;
+    if (col === 'natal') {
+      window.applyNatalTheme();
+    }
   }
 
   initTabs();
