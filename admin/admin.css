@@ -780,3 +780,27 @@
 .priority-badge.alta { background: var(--gold); color: var(--bg); }
 .priority-badge.media { background: rgba(212, 175, 55, 0.2); color: var(--gold); }
 .priority-badge.baixa { border: 1px solid rgba(212, 175, 55, 0.3); color: var(--gold); }
+
+/* CHAT ASSINCRONO ADMIN */
+.admin-nav__item[data-tab="mensagens"] { position: relative; }
+.admin-badge { position: absolute; right: 10px; top: 10px; background: #e74c3c; color: #fff; border-radius: 10px; padding: 2px 6px; font-size: 0.7rem; font-weight: bold; }
+.admin-link.danger { color: #c0392b; }
+.admin-chat-layout { display: flex; gap: 1rem; height: calc(100vh - 120px); }
+.admin-chat-list { width: 300px; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; overflow-y: auto; }
+.admin-chat-view { flex: 1; display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; }
+.adminChatEmpty { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+.adminChatActive { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.admin-chat-header { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 1rem; }
+.adminChatClientName { color: var(--gold); margin: 0; }
+.admin-chat-body { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+.admin-chat-footer { padding: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.adminChatForm { display: flex; gap: 0.5rem; }
+.adminChatInput { flex: 1; padding: 0.8rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 20px; }
+.adminChatBtn { border-radius: 20px; padding: 0.8rem 1.5rem; }
+.mb-1-5 { margin-bottom: 1.5rem; }
+.mt-2 { margin-top: 2rem; }
+.mt-1 { margin-top: 1rem; }
+.mt-1-5 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 1rem; }
+.calendar-header-wrap { display: flex; gap: 1rem; }
+.calendar-title { font-family: var(--font-serif); font-weight: 300; min-width: 180px; text-align: center; display: flex; align-items: center; justify-content: center; }

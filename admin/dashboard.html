@@ -52,15 +52,15 @@
           <svg class="admin-nav__icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           Calendário
         </button>
-        <button class="admin-nav__item" data-tab="mensagens" style="position:relative">
+        <button class="admin-nav__item" data-tab="mensagens" >
           <svg class="admin-nav__icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           Mensagens
-          <span class="admin-badge hidden" id="adminGlobalUnreadBadge" style="position:absolute;right:10px;top:10px;background:#e74c3c;color:#fff;border-radius:10px;padding:2px 6px;font-size:0.7rem;font-weight:bold;">0</span>
+          <span class="admin-badge hidden" id="adminGlobalUnreadBadge" >0</span>
         </button>
       </nav>
       <div class="admin-sidebar__footer">
         <a href="../index.html" class="admin-link">← Ver Site</a>
-        <button onclick="handleLogout()" class="admin-link" style="color:#c0392b;">Sair</button>
+        <button onclick="handleLogout()" class="admin-link danger">Sair</button>
       </div>
     </aside>
 
@@ -76,29 +76,29 @@
           </div>
         </div>
         
-        <div class="admin-chat-layout" style="display:flex; gap:1rem; height:calc(100vh - 120px);">
+        <div class="admin-chat-layout" class="admin-chat-layout">
           <!-- Lista de Conversas -->
-          <div class="admin-chat-list" style="width:300px; background:var(--bg-card); border:1px solid rgba(255,255,255,0.05); border-radius:8px; overflow-y:auto;" id="adminChatList">
+          <div class="admin-chat-list" class="admin-chat-list" id="adminChatList">
             <!-- Renderizado via JS -->
           </div>
           
           <!-- Janela da Conversa Ativa -->
-          <div class="admin-chat-view" style="flex:1; display:flex; flex-direction:column; background:var(--bg-card); border:1px solid rgba(255,255,255,0.05); border-radius:8px;">
-            <div id="adminChatEmpty" style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-muted);">
+          <div class="admin-chat-view" class="admin-chat-view">
+            <div id="adminChatEmpty" class="adminChatEmpty">
               Selecione uma conversa ao lado.
             </div>
             
-            <div id="adminChatActive" class="hidden" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
-              <div class="admin-chat-header" style="padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:1rem;">
-                <h3 id="adminChatClientName" style="color:var(--gold); margin:0;">Cliente</h3>
+            <div id="adminChatActive" class="adminChatActive hidden">
+              <div class="admin-chat-header" class="admin-chat-header">
+                <h3 id="adminChatClientName" class="adminChatClientName">Cliente</h3>
               </div>
-              <div class="admin-chat-body" id="adminChatBody" style="flex:1; padding:1rem; overflow-y:auto; display:flex; flex-direction:column; gap:1rem;">
+              <div class="admin-chat-body" id="adminChatBody" class="admin-chat-body">
                 <!-- Mensagens -->
               </div>
-              <div class="admin-chat-footer" style="padding:1rem; border-top:1px solid rgba(255,255,255,0.05);">
-                <form id="adminChatForm" style="display:flex; gap:0.5rem;">
-                  <input type="text" id="adminChatInput" style="flex:1; padding:0.8rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); color:white; border-radius:20px;" placeholder="Escreva sua resposta..." autocomplete="off" required>
-                  <button type="submit" class="btn btn-gold" style="border-radius:20px; padding:0.8rem 1.5rem;">Enviar</button>
+              <div class="admin-chat-footer" class="admin-chat-footer">
+                <form id="adminChatForm" class="adminChatForm">
+                  <input type="text" id="adminChatInput" class="adminChatInput" placeholder="Escreva sua resposta..." autocomplete="off" required>
+                  <button type="submit" class="btn btn-gold adminChatBtn">Enviar</button>
                 </form>
               </div>
             </div>
@@ -164,7 +164,7 @@
         <!-- Seção: Fotos de Produto -->
         <div class="media-section">
           <h2 class="media-section__title">Fotos de Produto</h2>
-          <p class="admin-sub" style="margin-bottom:1.5rem;">Foto principal e foto secundária (detalhe) para cada vela</p>
+          <p class="admin-sub mb-1-5">Foto principal e foto secundária (detalhe) para cada vela</p>
           <div class="media-grid" id="mediaGridProducts"></div>
         </div>
       </div>
@@ -212,7 +212,7 @@
           </div>
         </div>
         <div class="financeiro-cards" id="financeiroCards"></div>
-        <div class="admin-table-wrap" style="margin-top:2rem;">
+        <div class="admin-table-wrap mt-2">
           <h3 class="admin-section-title">Rentabilidade por Produto</h3>
           <table class="admin-table">
             <thead><tr><th>Produto</th><th>Preço Venda</th><th>Custo Total</th><th>Lucro</th><th>Margem %</th></tr></thead>
@@ -234,30 +234,30 @@
             <div class="admin-form-grid">
               <div class="form-group">
                 <label class="form-label">Nome da Empresa</label>
-                <input type="text" class="admin-input" id="eNome">
+                <input type="text" class="admin-input" id="eNome" placeholder="Nome" title="Nome">
               </div>
               <div class="form-group">
                 <label class="form-label">Slogan</label>
-                <input type="text" class="admin-input" id="eTagline">
+                <input type="text" class="admin-input" id="eTagline" placeholder="Slogan" title="Slogan">
               </div>
               <div class="form-group">
                 <label class="form-label">E-mail</label>
-                <input type="email" class="admin-input" id="eEmail">
+                <input type="email" class="admin-input" id="eEmail" placeholder="Email" title="Email">
               </div>
               <div class="form-group">
                 <label class="form-label">Telefone</label>
-                <input type="tel" class="admin-input" id="ePhone">
+                <input type="tel" class="admin-input" id="ePhone" placeholder="Telefone" title="Telefone">
               </div>
               <div class="form-group">
                 <label class="form-label">Instagram</label>
-                <input type="text" class="admin-input" id="eInstagram">
+                <input type="text" class="admin-input" id="eInstagram" placeholder="Instagram" title="Instagram">
               </div>
             </div>
-            <div class="form-group" style="margin-top:1rem;">
+            <div class="form-group mt-1">
               <label class="form-label">Nossa História (texto do site)</label>
-              <textarea class="admin-input admin-textarea" id="eStory" rows="5"></textarea>
+              <textarea class="admin-input admin-textarea" id="eStory" rows="5" placeholder="História" title="História"></textarea>
             </div>
-            <button type="submit" class="btn btn-gold-fill" style="margin-top:1.5rem;">Salvar Alterações</button>
+            <button type="submit" class="btn btn-gold-fill mt-1-5">Salvar Alterações</button>
           </form>
         </div>
       </div>
@@ -285,14 +285,14 @@
 
       <!-- ═══ TAB: CALENDÁRIO ═══ -->
       <div class="admin-tab" id="tab-calendario">
-        <div class="admin-header" style="margin-bottom:1rem;">
+        <div class="admin-header mb-1">
           <div>
             <h1 class="admin-title">Calendário de Produção</h1>
             <p class="admin-sub">Agenda de pedidos e eventos do ateliê</p>
           </div>
-          <div style="display:flex; gap:1rem;">
+          <div class="calendar-header-wrap">
             <button class="btn btn-ghost" onclick="changeMonth(-1)">&#8592; Anterior</button>
-            <h2 id="calendarMonthYear" style="font-family:var(--font-serif); font-weight:300; min-width:180px; text-align:center; display:flex; align-items:center; justify-content:center;"></h2>
+            <h2 id="calendarMonthYear" class="calendar-title"></h2>
             <button class="btn btn-ghost" onclick="changeMonth(1)">Próximo &#8594;</button>
             <button class="btn btn-gold" onclick="openEventModal()">+ Novo Evento</button>
           </div>

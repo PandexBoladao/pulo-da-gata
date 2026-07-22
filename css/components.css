@@ -16,10 +16,10 @@
   display: flex;
   align-items: center;
   padding: 0 var(--gap-md);
-  background: var(--bg-overlay);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--divider);
+  background: rgba(26, 24, 21, 0.75);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   transition: background var(--t-mid), border-color var(--t-mid);
 }
 
@@ -887,7 +887,6 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 0.5rem;
-    -webkit-overflow-scrolling: touch;
   }
 
   .filter-chip {

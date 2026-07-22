@@ -358,3 +358,24 @@ input, textarea, select {
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .container { padding: 0 1.25rem; }
 }
+
+/* UTILITIES MAPPED FROM INLINE STYLES */
+.ad-15 { animation-delay: .15s; }
+.ad-30 { animation-delay: .3s; }
+.mt-2-5 { margin-top: 2.5rem; }
+.bg-card { background: var(--bg-card); }
+.gap-lg { gap: var(--gap-lg); }
+.text-center { text-align: center; }
+.py-md { padding: var(--gap-md) 0; }
+.fs-2 { font-size: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-0-8 { margin-bottom: .8rem; }
+.my-1-05 { margin: 1rem 0 0.5rem; }
+.mt-1 { margin-top: 1rem; }
+.align-start { align-self: flex-start; }
+.mt-0-5 { margin-top: .5rem; }
+.flex-1 { flex: 1; }
+.justify-between { justify-content: space-between; }
+.align-center { align-items: center; }
+.flex-col { flex-direction: column; }
+.gap-1 { gap: 1rem; }
