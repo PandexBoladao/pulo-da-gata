@@ -9,6 +9,20 @@ const fmt = {
   date: (d = new Date()) => d.toLocaleDateString('pt-BR'),
 };
 
+// ── PREÇO COM DESCONTO (CRM) ──────────────────────────
+window.getDisplayPrice = (product) => {
+  const client = DB.crm.getLoggedClient();
+  let discountPercent = client ? DB.crm.getDiscountForNivel(client.nivel) : 0;
+  let finalPrice = product.price * (1 - discountPercent);
+  return {
+    original: product.price,
+    discountPercent,
+    finalPrice,
+    hasDiscount: discountPercent > 0,
+    nivelName: client ? (client.nivel === 'nivel1' ? 'Nível 1' : client.nivel === 'nivel2' ? 'Nível 2' : client.nivel === 'nivel3' ? 'Nível 3' : '') : ''
+  };
+};
+
 // ── NAVBAR ────────────────────────────────────────────
 function initNavbar() {
   const navbar = document.querySelector('.navbar');
@@ -40,6 +54,19 @@ function initNavbar() {
   hamburger?.addEventListener('click', openMenu);
   closeBtn?.addEventListener('click', closeMenu);
   overlay?.addEventListener('click', closeMenu);
+
+  // Client Selector (Modo Cliente)
+  const clientMenu = document.getElementById('clientSelectorMenu');
+  if (clientMenu) {
+    const clientes = DB.crm.clientes.all();
+    const logged = DB.crm.getLoggedClient();
+    let html = `<a href="#" onclick="event.preventDefault(); DB.crm.setLoggedClient(null); location.reload();" style="${!logged ? 'font-weight:bold;color:var(--gold);' : ''}">Nenhum (Deslogado)</a>`;
+    clientes.forEach(c => {
+      const isLogged = logged && logged.id === c.id;
+      html += `<a href="#" onclick="event.preventDefault(); DB.crm.setLoggedClient('${c.id}'); location.reload();" style="${isLogged ? 'font-weight:bold;color:var(--gold);' : ''}">${c.name} (${c.nivel || 'basico'})</a>`;
+    });
+    clientMenu.innerHTML = html;
+  }
 }
 
 // ── CART SIDEBAR ──────────────────────────────────────
@@ -100,6 +127,7 @@ function renderCart() {
   body.innerHTML = items.map(item => {
     const p = DB.products.byId(item.productId);
     if (!p) return '';
+    const dp = window.getDisplayPrice(p);
     const imgSrc = p.image || `assets/images/placeholder.jpg`;
     return `
       <div class="cart-item" data-id="${p.id}">
@@ -114,7 +142,10 @@ function renderCart() {
           </div>
           <p class="cart-item__remove" onclick="DB.cart.remove('${p.id}')">Remover</p>
         </div>
-        <p class="cart-item__price">${fmt.currency(p.price * item.quantity)}</p>
+        <p class="cart-item__price">
+          ${dp.hasDiscount ? `<span style="text-decoration:line-through;color:var(--text-muted);font-size:0.8em;display:block;">${fmt.currency(dp.original * item.quantity)}</span>` : ''}
+          ${fmt.currency(dp.finalPrice * item.quantity)}
+        </p>
       </div>`;
   }).join('');
 
@@ -200,6 +231,12 @@ function navbarHTML(activePage = '') {
       <a href="contato.html" ${activePage==='contato'?'class="active"':''}>Contato</a>
     </div>
     <div class="navbar__actions">
+      <div class="navbar__dropdown" style="margin-right: 15px;">
+        <a href="#" style="font-size:0.85rem; color: var(--gold);">Modo Cliente ▾</a>
+        <div class="navbar__dropdown-menu" id="clientSelectorMenu" style="right:0; left:auto; min-width:200px;">
+          <!-- Opções preenchidas pelo JS dinamicamente -->
+        </div>
+      </div>
       <button class="navbar__btn" id="cartBtn" aria-label="Carrinho">
         <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         <span class="cart-badge" id="cartBadge">0</span>

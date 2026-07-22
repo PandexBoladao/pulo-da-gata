@@ -124,13 +124,15 @@ const PDFGen = (() => {
       doc.setTextColor(...MUTED);
       doc.text(COLLECTION_NAMES[p.collectionId] || '', cols.col, y + 7.5);
 
+      const dp = window.getDisplayPrice(p);
+
       doc.setTextColor(...WHITE);
       doc.text(String(item.quantity), cols.qty, y + 7.5, { align: 'center' });
-      doc.text(fmt.currency(p.price), cols.unit, y + 7.5, { align: 'right' });
+      doc.text(fmt.currency(dp.finalPrice), cols.unit, y + 7.5, { align: 'right' });
 
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(...GOLD);
-      doc.text(fmt.currency(p.price * item.quantity), cols.total, y + 7.5, { align: 'right' });
+      doc.text(fmt.currency(dp.finalPrice * item.quantity), cols.total, y + 7.5, { align: 'right' });
 
       y += rowH;
     });
@@ -145,7 +147,9 @@ const PDFGen = (() => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...MUTED);
-    doc.text('TOTAL DO ORÇAMENTO', cols.item, y);
+    const client = DB.crm.getLoggedClient();
+    const discountText = client && client.nivel !== 'basico' ? `TOTAL DO ORÇAMENTO (Desconto ${client.nivel} aplicado)` : 'TOTAL DO ORÇAMENTO';
+    doc.text(discountText, cols.item, y);
 
     doc.setFont('times', 'italic');
     doc.setFontSize(16);

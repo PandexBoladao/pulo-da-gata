@@ -632,3 +632,151 @@
 .toast.show { transform: translateX(-50%) translateY(0); }
 .toast__icon { color: var(--gold); }
 .toast__msg { font-size: 0.82rem; color: var(--text); }
+
+/* ── CALENDAR ─────────────────────────────────────── */
+.calendar-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #0d0d0d;
+  border-bottom: 1px solid var(--divider);
+}
+
+.calendar-grid-header > div {
+  padding: 0.8rem 1rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.calendar-grid-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day {
+  min-height: 120px;
+  border-right: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: transparent;
+  transition: background var(--t-fast);
+}
+
+.calendar-day:nth-child(7n) { border-right: none; }
+.calendar-day:hover { background: rgba(255,255,255,0.01); }
+.calendar-day.inactive { opacity: 0.4; }
+.calendar-day.today .calendar-day-num { color: var(--gold); font-weight: 600; border-bottom: 1px solid var(--gold); display:inline-block; }
+
+.calendar-day-num {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-bottom: 0.3rem;
+}
+
+.cal-event {
+  font-size: 0.65rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.05em;
+  border-left: 2px solid transparent;
+}
+
+/* Feriados nacionais (discreto) */
+.cal-event.holiday {
+  background: rgba(255,255,255,0.03);
+  color: var(--text-faint);
+  border-left-color: var(--text-faint);
+  font-style: italic;
+  cursor: default;
+}
+
+/* Feriado nacional — cor azul acinzentada sutil */
+.cal-event.holiday--feriado {
+  background: rgba(100, 120, 160, 0.08);
+  color: rgba(150, 175, 220, 0.7);
+  border-left-color: rgba(100, 130, 180, 0.4);
+  font-style: normal;
+}
+
+/* Data comercial — coral/rosa vibrante para chamar atenção comercial */
+.cal-event.holiday--comercial {
+  background: rgba(220, 100, 130, 0.12);
+  color: rgba(240, 140, 160, 0.9);
+  border-left-color: rgba(220, 100, 130, 0.6);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Eventos e Régua de Prioridade */
+.cal-event.priority-baixa {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-left: 2px solid rgba(212, 175, 55, 0.5);
+}
+
+.cal-event.priority-media {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold);
+  border-left-color: var(--gold);
+}
+
+.cal-event.priority-alta {
+  background: var(--gold);
+  color: var(--bg);
+  border-left-color: #fff;
+  font-weight: 600;
+}
+
+/* ── CRM ──────────────────────────────────────────── */
+.crm-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.crm-order-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--divider);
+  padding: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.crm-order-desc { color: var(--text); }
+.crm-order-date { color: var(--text-muted); font-size: 0.65rem; }
+
+.priority-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.priority-badge.alta { background: var(--gold); color: var(--bg); }
+.priority-badge.media { background: rgba(212, 175, 55, 0.2); color: var(--gold); }
+.priority-badge.baixa { border: 1px solid rgba(212, 175, 55, 0.3); color: var(--gold); }

@@ -34,6 +34,8 @@ function initTabs() {
       if (tab === 'materiais')    renderMaterials();
       if (tab === 'financeiro')   renderFinanceiro();
       if (tab === 'empresa')      loadEmpresaForm();
+      if (tab === 'clientes')     renderClientes();
+      if (tab === 'calendario')   renderCalendar();
     });
   });
 }
@@ -752,4 +754,460 @@ function saveEmpresa(e) {
     story:     document.getElementById('eStory').value.trim(),
   });
   toast('Informações da empresa salvas!');
+}
+
+// ══════════════════════════════════════════════════════════
+// CRM (CLIENTES E PEDIDOS)
+// ══════════════════════════════════════════════════════════
+
+function renderClientes() {
+  const body = document.getElementById('clientesTableBody');
+  if (!body) return;
+  const clientes = DB.crm.clientes.all();
+  if (!clientes.length) {
+    body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-faint)">Nenhum cliente cadastrado</td></tr>';
+    return;
+  }
+  let html = '';
+  const pedidosCache = DB.crm.pedidos.all();
+  clientes.forEach(c => {
+    const pedidosCount = pedidosCache.filter(p => p.clientId === c.id).length;
+    html += `
+      <tr>
+        <td><span class="product-name">${c.name}</span></td>
+        <td>
+          <span class="badge ${c.nivel && c.nivel !== 'basico' ? 'margin-good' : ''}">
+            ${c.nivel === 'nivel1' ? 'Nível 1' : c.nivel === 'nivel2' ? 'Nível 2' : c.nivel === 'nivel3' ? 'Nível 3' : 'Básico'}
+          </span>
+        </td>
+        <td>${c.phone || '—'}</td>
+        <td>${c.email || '—'}</td>
+        <td>${pedidosCount}</td>
+        <td>
+          <div class="admin-actions">
+            <button class="admin-btn admin-btn-edit" onclick="openClientModal('${c.id}')">Ver / Editar</button>
+            <button class="admin-btn admin-btn-del"  onclick="deleteCliente('${c.id}')">Excluir</button>
+          </div>
+        </td>
+      </tr>`;
+  });
+  body.innerHTML = html;
+}
+
+function deleteCliente(id) {
+  if (!confirm('Excluir cliente e todo o seu histórico de pedidos?')) return;
+  DB.crm.clientes.remove(id);
+  renderClientes();
+  toast('Cliente excluído.');
+}
+
+function openClientModal(id = null) {
+  const c = id ? DB.crm.clientes.byId(id) : null;
+  const title = c ? 'Ficha do Cliente' : 'Novo Cliente';
+  const isEdit = !!c;
+
+  let html = `
+    <h2 class="admin-modal__title">${title}</h2>
+    <div style="display:flex; gap:2rem; flex-wrap: wrap;">
+      <div style="flex:1; min-width: 250px;">
+        <h3 class="admin-section-title">Dados Cadastrais</h3>
+        <form onsubmit="saveCliente(event, '${id || ''}')">
+          <div class="form-group">
+            <label class="form-label">Nome Completo *</label>
+            <input type="text" class="admin-input" id="cNome" value="${c?.name || ''}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp / Telefone</label>
+            <input type="text" class="admin-input" id="cPhone" value="${c?.phone || ''}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="admin-input" id="cEmail" value="${c?.email || ''}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Endereço Completo</label>
+            <textarea class="admin-input admin-textarea" id="cAddress" rows="2">${c?.address || ''}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nível de Fidelidade (Desconto)</label>
+            <select class="admin-input admin-select" id="cNivel">
+              <option value="basico" ${(!c || c.nivel === 'basico') ? 'selected' : ''}>Básico (Sem Desconto)</option>
+              <option value="nivel1" ${c?.nivel === 'nivel1' ? 'selected' : ''}>Nível 1 (5% Off)</option>
+              <option value="nivel2" ${c?.nivel === 'nivel2' ? 'selected' : ''}>Nível 2 (10% Off)</option>
+              <option value="nivel3" ${c?.nivel === 'nivel3' ? 'selected' : ''}>Nível 3 (15% Off)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Observações (Preferências)</label>
+            <textarea class="admin-input admin-textarea" id="cNotes" rows="2">${c?.notes || ''}</textarea>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <button type="submit" class="btn btn-gold-fill">Salvar Cliente</button>
+            <button type="button" class="btn btn-ghost" onclick="closeModal()">Sair</button>
+          </div>
+        </form>
+      </div>`;
+
+  if (isEdit) {
+    html += `
+      <div style="flex:1; min-width: 250px; border-left: 1px solid var(--divider); padding-left: 2rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 class="admin-section-title" style="margin:0;">Histórico de Pedidos</h3>
+          <button class="btn btn-gold" style="padding:0.3rem 0.6rem; font-size:0.7rem;" onclick="openPedidoModal('${c.id}')">+ Lançar Pedido</button>
+        </div>
+        <div class="crm-order-list" id="clientOrdersList"></div>
+      </div>`;
+  }
+  html += `</div>`;
+  openModal(html);
+  if (isEdit) renderClientOrders(c.id);
+}
+
+function saveCliente(e, id) {
+  e.preventDefault();
+  DB.crm.clientes.save({
+    id: id || null,
+    name: document.getElementById('cNome').value.trim(),
+    phone: document.getElementById('cPhone').value.trim(),
+    email: document.getElementById('cEmail').value.trim(),
+    address: document.getElementById('cAddress').value.trim(),
+    nivel: document.getElementById('cNivel').value,
+    notes: document.getElementById('cNotes').value.trim()
+  });
+  renderClientes();
+  if (!id) closeModal();
+  toast('Cliente salvo!');
+}
+
+function renderClientOrders(clientId) {
+  const container = document.getElementById('clientOrdersList');
+  if (!container) return;
+  const pedidos = DB.crm.pedidos.byClient(clientId).sort((a,b) => new Date(b.deliveryDate||0) - new Date(a.deliveryDate||0));
+  if (!pedidos.length) {
+    container.innerHTML = '<p style="color:var(--text-faint);font-size:0.8rem;">Nenhum pedido registrado.</p>';
+    return;
+  }
+  container.innerHTML = pedidos.map(p => {
+    let dateStr = p.deliveryDate ? `Entrega: ${p.deliveryDate.split('-').reverse().join('/')}` : 'Sem data definida';
+    let discountInfo = '';
+    if (p.discount && p.discount > 0) {
+      discountInfo = p.discountType === 'percent' ? `Desconto Manual: ${p.discount}%` : `Desconto Manual: -R$ ${p.discount.toFixed(2)}`;
+    }
+    return `
+      <div class="crm-order-item priority-${p.priority}">
+        <div>
+          <div class="crm-order-desc">${p.description}</div>
+          <div class="crm-order-date">${dateStr} ${discountInfo ? `<span style="color:var(--gold);margin-left:8px;">(${discountInfo})</span>` : ''}</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.4rem;">
+          <span class="priority-badge ${p.priority}">${p.priority}</span>
+          <button class="admin-btn admin-btn-del" style="padding:0.2rem 0.4rem; font-size:0.6rem;" onclick="deletePedido('${p.id}', '${clientId}')">Excluir</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openPedidoModal(clientId) {
+  openModal(`
+    <h2 class="admin-modal__title">Novo Pedido</h2>
+    <form onsubmit="savePedido(event, '${clientId}')">
+      <div class="form-group">
+        <label class="form-label">Descrição (Ex: 50 mini-velas Florzinha)</label>
+        <textarea class="admin-input admin-textarea" id="pDesc" rows="2" required></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Data de Entrega (Opcional - Cria no Calendário)</label>
+        <input type="date" class="admin-input" id="pDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prioridade</label>
+        <select class="admin-input admin-select" id="pPriority">
+          <option value="baixa">Baixa</option>
+          <option value="media" selected>Média</option>
+          <option value="alta">Alta / Urgente</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Desconto Manual Extra (Opcional)</label>
+        <div style="display:flex; gap:0.5rem;">
+          <select class="admin-input admin-select" id="pDiscountType" style="flex:1;">
+            <option value="percent">% (Porcentagem)</option>
+            <option value="fixed">R$ (Valor Fixo)</option>
+          </select>
+          <input type="number" class="admin-input" id="pDiscountVal" step="0.01" style="flex:2;" placeholder="Valor do desconto">
+        </div>
+      </div>
+      <div style="margin-top:1.5rem; display:flex; gap:1rem;">
+        <button type="submit" class="btn btn-gold-fill">Registrar</button>
+        <button type="button" class="btn btn-ghost" onclick="openClientModal('${clientId}')">Voltar</button>
+      </div>
+    </form>
+  `);
+}
+
+function savePedido(e, clientId) {
+  e.preventDefault();
+  const desc = document.getElementById('pDesc').value.trim();
+  const date = document.getElementById('pDate').value;
+  const prio = document.getElementById('pPriority').value;
+  const discountType = document.getElementById('pDiscountType').value;
+  const discountVal = parseFloat(document.getElementById('pDiscountVal').value) || 0;
+  
+  const pedido = DB.crm.pedidos.save({ clientId, description: desc, deliveryDate: date, priority: prio, status: 'novo', discountType: discountType, discount: discountVal });
+
+  if (date) {
+    const c = DB.crm.clientes.byId(clientId);
+    DB.calendar.events.save({ id: 'ped_' + pedido.id, title: `${c.name} - ${desc}`, date: date, priority: prio, isAuto: true, refId: pedido.id });
+  }
+  toast('Pedido registrado!');
+  openClientModal(clientId);
+}
+
+function deletePedido(id, clientId) {
+  if (!confirm('Remover este pedido?')) return;
+  DB.crm.pedidos.remove(id);
+  DB.calendar.events.removeByRefId(id);
+  renderClientOrders(clientId);
+  toast('Pedido removido.');
+}
+
+// ══════════════════════════════════════════════════════════
+// CALENDÁRIO
+// ══════════════════════════════════════════════════════════
+
+let currentDate = new Date();
+
+function changeMonth(dir) {
+  currentDate.setMonth(currentDate.getMonth() + dir);
+  renderCalendar();
+}
+
+// ── Datas Comerciais Brasileiras ──────────────────────────
+function getCommercialDates(year) {
+  // Calcula a Páscoa pelo algoritmo de Butcher
+  function easter(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3), h = (19*a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2*e + 2*i - h - k) % 7;
+    const m = Math.floor((a + 11*h + 22*l) / 451);
+    const month = Math.floor((h + l - 7*m + 114) / 31); // 1-indexed
+    const day   = ((h + l - 7*m + 114) % 31) + 1;
+    return { month: month - 1, day }; // month 0-indexed
+  }
+
+  // Domingo da Páscoa
+  const { month: eMo, day: eDa } = easter(year);
+  const easterDate = new Date(year, eMo, eDa);
+
+  // Dia das Mães = 2º domingo de maio
+  function nthWeekday(nth, weekday, mo, yr) {
+    const d = new Date(yr, mo, 1);
+    const diff = (weekday - d.getDay() + 7) % 7;
+    d.setDate(1 + diff + (nth - 1) * 7);
+    return d.getDate();
+  }
+  const diasDasMaes   = nthWeekday(2, 0, 4, year); // 2º Dom de Maio
+  const diasDasPais   = nthWeekday(2, 0, 7, year); // 2º Dom de Agosto
+  const diasDosProfessores = 15; // 15/out fixo
+
+  function fmt(mo, da) {
+    return `${year}-${String(mo+1).padStart(2,'0')}-${String(da).padStart(2,'0')}`;
+  }
+
+  const offset = (days) => {
+    const d = new Date(easterDate);
+    d.setDate(d.getDate() + days);
+    return fmt(d.getMonth(), d.getDate());
+  };
+
+  return [
+    // ── Janeiro ──────────────────────────────────────────
+    { date: fmt(0,  1),  emoji: '🎉', label: 'Ano Novo',            type: 'feriado'   },
+    // ── Fevereiro / Março (carnaval é variável) ───────────
+    { date: offset(-48), emoji: '🎭', label: 'Carnaval',            type: 'comercial'  },
+    { date: offset(-47), emoji: '🎭', label: 'Carnaval',            type: 'comercial'  },
+    // ── Páscoa ────────────────────────────────────────────
+    { date: offset(-2),  emoji: '✝️',  label: 'Sexta-feira Santa',   type: 'feriado'   },
+    { date: offset(0),   emoji: '🐣', label: 'Páscoa',              type: 'comercial'  },
+    // ── Abril ────────────────────────────────────────────
+    { date: fmt(3,  21), emoji: '⚔️',  label: 'Tiradentes',         type: 'feriado'   },
+    // ── Maio ─────────────────────────────────────────────
+    { date: fmt(4,   1), emoji: '👷', label: 'Dia do Trabalho',     type: 'feriado'   },
+    { date: fmt(4, diasDasMaes), emoji: '💐', label: 'Dia das Mães ❤️',   type: 'comercial'  },
+    // ── Junho ─────────────────────────────────────────────
+    { date: fmt(5,  12), emoji: '💕', label: 'Dia dos Namorados',   type: 'comercial'  },
+    { date: fmt(5,  13), emoji: '🎪', label: 'Santo Antônio',       type: 'feriado'   },
+    { date: fmt(5,  24), emoji: '🎆', label: 'São João',            type: 'feriado'   },
+    // ── Julho ─────────────────────────────────────────────
+    { date: fmt(6,  26), emoji: '👴', label: 'Dia dos Avós',        type: 'comercial'  },
+    // ── Agosto ────────────────────────────────────────────
+    { date: fmt(7, diasDasPais), emoji: '👔', label: 'Dia dos Pais ❤️', type: 'comercial' },
+    // ── Setembro ──────────────────────────────────────────
+    { date: fmt(8,   7), emoji: '🇧🇷', label: 'Independência',      type: 'feriado'   },
+    { date: fmt(8,  15), emoji: '🌸', label: 'Dia do Cliente',      type: 'comercial'  },
+    // ── Outubro ───────────────────────────────────────────
+    { date: fmt(9,  12), emoji: '👶', label: 'Dia das Crianças',    type: 'comercial'  },
+    { date: fmt(9,  15), emoji: '📚', label: 'Dia dos Professores', type: 'comercial'  },
+    // ── Novembro ──────────────────────────────────────────
+    { date: fmt(10,  2), emoji: '🕯️', label: 'Finados',             type: 'feriado'   },
+    { date: fmt(10, 15), emoji: '🗳️', label: 'Proclamação da Rep.', type: 'feriado'   },
+    { date: fmt(10, 20), emoji: '✊', label: 'Consciência Negra',   type: 'feriado'   },
+    // ── Dezembro ──────────────────────────────────────────
+    { date: fmt(11, 20), emoji: '🎄', label: 'Semana do Natal',     type: 'comercial'  },
+    { date: fmt(11, 24), emoji: '🌟', label: 'Véspera de Natal',    type: 'comercial'  },
+    { date: fmt(11, 25), emoji: '🎅', label: 'Natal',               type: 'comercial'  },
+    { date: fmt(11, 31), emoji: '🥂', label: 'Réveillon',           type: 'comercial'  },
+  ];
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendarBody');
+  const monthYearEl = document.getElementById('calendarMonthYear');
+  if (!grid || !monthYearEl) return;
+
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  monthYearEl.textContent = `${monthNames[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+  let html = '';
+  for (let i = 0; i < firstDay; i++) {
+    html += `<div class="calendar-day inactive"></div>`;
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const isToday = dStr === todayStr ? 'today' : '';
+    html += `
+      <div class="calendar-day ${isToday}" id="calday-${dStr}" onclick="openEventModal(null, '${dStr}')" style="cursor:pointer;">
+        <div class="calendar-day-num">${day}</div>
+        <div class="cal-events-container" id="calev-${dStr}"></div>
+      </div>
+    `;
+  }
+  const totalDays = firstDay + daysInMonth;
+  const remaining = totalDays % 7 === 0 ? 0 : 7 - (totalDays % 7);
+  for (let i = 0; i < remaining; i++) {
+    html += `<div class="calendar-day inactive"></div>`;
+  }
+  grid.innerHTML = html;
+  
+  // ── Datas comerciais (renderizadas primeiro, abaixo do número) ──
+  const commercialDates = getCommercialDates(year);
+  commercialDates.forEach(cd => {
+    const cont = document.getElementById(`calev-${cd.date}`);
+    if (cont) {
+      const typeClass = cd.type === 'feriado' ? 'holiday holiday--feriado' : 'holiday holiday--comercial';
+      cont.insertAdjacentHTML('afterbegin', `
+        <div class="cal-event ${typeClass}" title="${cd.label}" style="pointer-events:none;">
+          ${cd.emoji} ${cd.label}
+        </div>`);
+    }
+  });
+
+  // ── Eventos do usuário ──────────────────────────────────
+  const events = DB.calendar.events.all();
+  events.forEach(ev => {
+    const cont = document.getElementById(`calev-${ev.date}`);
+    if (cont) {
+      const pClass = `priority-${ev.priority || 'media'}`;
+      let clientName = '';
+      if (ev.clientId) {
+        const c = DB.crm.clientes.byId(ev.clientId);
+        if (c) clientName = `[${c.name}] `;
+      }
+      cont.innerHTML += `
+        <div class="cal-event ${pClass}" title="${clientName}${ev.title}${ev.description ? ' - ' + ev.description : ''}" onclick="event.stopPropagation(); openEventModal('${ev.id}')">
+          ${ev.isAuto ? '📦 ' : ''}${clientName}${ev.title}
+        </div>`;
+    }
+  });
+}
+
+function openEventModal(id = null, defaultDate = '') {
+  const ev = id ? DB.calendar.events.all().find(e => e.id === id) : null;
+  if (ev?.isAuto) {
+    toast('Eventos automáticos devem ser editados direto no Pedido do Cliente.');
+    return;
+  }
+
+  const clientes = DB.crm.clientes.all();
+  let clientOptions = '<option value="">Nenhum (Tarefa Avulsa)</option>';
+  clientes.forEach(c => {
+    clientOptions += `<option value="${c.id}" ${ev?.clientId === c.id ? 'selected' : ''}>${c.name}</option>`;
+  });
+
+  const title = ev ? 'Editar Tarefa' : 'Nova Tarefa / Evento';
+  const initialDate = ev?.date || defaultDate || '';
+  
+  openModal(`
+    <h2 class="admin-modal__title">${title}</h2>
+    <form onsubmit="saveEvent(event, '${id || ''}')">
+      <div class="form-group">
+        <label class="form-label">Título da Tarefa</label>
+        <input type="text" class="admin-input" id="evTitle" value="${ev?.title || ''}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vincular a um Cliente (Opcional)</label>
+        <select class="admin-input admin-select" id="evClient">
+          ${clientOptions}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descrição / Observações</label>
+        <textarea class="admin-input admin-textarea" id="evDesc" rows="3">${ev?.description || ''}</textarea>
+      </div>
+      <div style="display:flex; gap:1.5rem;">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label">Data</label>
+          <input type="date" class="admin-input" id="evDate" value="${initialDate}" required>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label">Prioridade</label>
+          <select class="admin-input admin-select" id="evPrio">
+            <option value="baixa" ${ev?.priority==='baixa'?'selected':''}>Baixa</option>
+            <option value="media" ${(!ev || ev?.priority==='media')?'selected':''}>Média</option>
+            <option value="alta" ${ev?.priority==='alta'?'selected':''}>Alta / Urgente</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem; display:flex; gap:1rem;">
+        <button type="submit" class="btn btn-gold-fill">Salvar</button>
+        ${id ? `<button type="button" class="btn admin-btn-del" onclick="deleteEvent('${id}')">Excluir</button>` : ''}
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      </div>
+    </form>
+  `);
+}
+
+function saveEvent(e, id) {
+  e.preventDefault();
+  DB.calendar.events.save({
+    id: id || null,
+    title: document.getElementById('evTitle').value.trim(),
+    clientId: document.getElementById('evClient').value || null,
+    description: document.getElementById('evDesc').value.trim(),
+    date: document.getElementById('evDate').value,
+    priority: document.getElementById('evPrio').value,
+    isAuto: false
+  });
+  closeModal();
+  renderCalendar();
+  toast('Tarefa salva no calendário!');
+}
+
+function deleteEvent(id) {
+  if (!confirm('Remover esta tarefa?')) return;
+  DB.calendar.events.remove(id);
+  closeModal();
+  renderCalendar();
+  toast('Tarefa removida.');
 }

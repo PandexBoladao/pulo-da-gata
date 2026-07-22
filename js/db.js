@@ -12,6 +12,8 @@ const DB = (() => {
     financial:   'pdg_financial',
     company:     'pdg_company',
     media:       'pdg_media',
+    crm:         'pdg_crm',
+    calendar:    'pdg_calendar',
   };
 
   // ── UTILS ──────────────────────────────────────────
@@ -151,6 +153,8 @@ const DB = (() => {
     if (!get(KEYS.cart))        set(KEYS.cart,        []);
     if (!get(KEYS.financial))   set(KEYS.financial,   { suppliers: [], materials: [], productCosts: [] });
     if (!get(KEYS.media))       set(KEYS.media,       {});
+    if (!get(KEYS.crm))         set(KEYS.crm,         { clientes: [], pedidos: [] });
+    if (!get(KEYS.calendar))    set(KEYS.calendar,    { events: [] });
   };
 
   const resetSeed = () => {
@@ -158,7 +162,7 @@ const DB = (() => {
     set(KEYS.collections, SEED_COLLECTIONS);
     set(KEYS.company,     SEED_COMPANY);
     set(KEYS.cart,        []);
-    console.log('[PDG] Seed data resetado.');
+    toast('Banco de dados limpo!');
   };
 
   // ── PRODUCTS ───────────────────────────────────────
@@ -237,7 +241,10 @@ const DB = (() => {
     count: () => cart.items().reduce((sum, i) => sum + i.quantity, 0),
     total: () => cart.items().reduce((sum, item) => {
       const product = products.byId(item.productId);
-      return sum + (product ? product.price * item.quantity : 0);
+      if (!product) return sum;
+      const client = crm.getLoggedClient();
+      const discount = client ? crm.getDiscountForNivel(client.nivel) : 0;
+      return sum + (product.price * (1 - discount) * item.quantity);
     }, 0),
     add: productId => {
       const items = cart.items();
@@ -340,5 +347,87 @@ const DB = (() => {
     },
   };
 
-  return { init, resetSeed, products, collections, media, cart, company, admin, financial };
+  // ── CRM ──────────────────────────────────────────────
+  const NIVEL_DISCOUNT = { basico: 0, nivel1: 0.05, nivel2: 0.10, nivel3: 0.15 };
+
+  const crm = {
+    get: () => get(KEYS.crm) || { clientes: [], pedidos: [] },
+    getLoggedClient: () => {
+      const id = sessionStorage.getItem('pdg_client_session');
+      return id ? crm.clientes.byId(id) : null;
+    },
+    setLoggedClient: (id) => {
+      if (id) sessionStorage.setItem('pdg_client_session', id);
+      else sessionStorage.removeItem('pdg_client_session');
+    },
+    getDiscountForNivel: (nivel) => NIVEL_DISCOUNT[nivel] || 0,
+    clientes: {
+      all: () => crm.get().clientes,
+      byId: id => crm.get().clientes.find(c => c.id === id) || null,
+      save: cliente => {
+        if (!cliente.nivel) cliente.nivel = 'basico';
+        const d = crm.get();
+        const idx = d.clientes.findIndex(c => c.id === cliente.id);
+        if (idx >= 0) d.clientes[idx] = cliente;
+        else d.clientes.push({ ...cliente, id: uid() });
+        set(KEYS.crm, d);
+      },
+      remove: id => {
+        const d = crm.get();
+        d.clientes = d.clientes.filter(c => c.id !== id);
+        d.pedidos = d.pedidos.filter(p => p.clientId !== id);
+        set(KEYS.crm, d);
+      }
+    },
+    pedidos: {
+      all: () => crm.get().pedidos,
+      byClient: clientId => crm.get().pedidos.filter(p => p.clientId === clientId),
+      byId: id => crm.get().pedidos.find(p => p.id === id) || null,
+      save: pedido => {
+        const d = crm.get();
+        const idx = d.pedidos.findIndex(p => p.id === pedido.id);
+        const newPedido = { ...pedido };
+        if (idx >= 0) {
+          d.pedidos[idx] = newPedido;
+        } else {
+          newPedido.id = uid();
+          d.pedidos.push(newPedido);
+        }
+        set(KEYS.crm, d);
+        return newPedido;
+      },
+      remove: id => {
+        const d = crm.get();
+        d.pedidos = d.pedidos.filter(p => p.id !== id);
+        set(KEYS.crm, d);
+      }
+    }
+  };
+
+  // ── CALENDAR ─────────────────────────────────────────
+  const calendar = {
+    get: () => get(KEYS.calendar) || { events: [] },
+    events: {
+      all: () => calendar.get().events,
+      save: ev => {
+        const d = calendar.get();
+        const idx = d.events.findIndex(e => e.id === ev.id);
+        if (idx >= 0) d.events[idx] = ev;
+        else d.events.push({ ...ev, id: ev.id || uid() });
+        set(KEYS.calendar, d);
+      },
+      remove: id => {
+        const d = calendar.get();
+        d.events = d.events.filter(e => e.id !== id);
+        set(KEYS.calendar, d);
+      },
+      removeByRefId: refId => {
+        const d = calendar.get();
+        d.events = d.events.filter(e => e.refId !== refId);
+        set(KEYS.calendar, d);
+      }
+    }
+  };
+
+  return { init, resetSeed, products, collections, media, cart, company, admin, financial, crm, calendar };
 })();

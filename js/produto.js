@@ -33,6 +33,7 @@ function renderHero(p) {
   const right = document.getElementById('produtoRight');
   const col   = COLLECTION_NAMES[p.collectionId] || '';
   const imgSrc = p.image || `assets/images/${p.id}.jpg`;
+  const dp = window.getDisplayPrice(p);
 
   left.innerHTML = `
     <div class="animate-fade-up">
@@ -60,12 +61,15 @@ function renderHero(p) {
         </div>
       </div>
 
-      <p class="produto-price">${fmt.currency(p.price)}</p>
+      <p class="produto-price" style="display:flex;align-items:center;gap:1rem;">
+        ${dp.hasDiscount ? `<span style="text-decoration:line-through;color:var(--text-muted);font-size:0.6em;">${fmt.currency(dp.original)}</span><span class="badge margin-good" style="font-size:0.5em;padding:0.2rem 0.6rem;">${dp.nivelName} (-${dp.discountPercent*100}%)</span>` : ''}
+        ${fmt.currency(dp.finalPrice)}
+      </p>
 
       <div class="produto-actions">
         <button class="btn-add-cart" id="addToCartBtn" onclick="addToCartFromPage('${p.id}')">
           <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-          Adicionar ao Orçamento — ${fmt.currency(p.price)}
+          Adicionar ao Orçamento — ${fmt.currency(dp.finalPrice)}
         </button>
       </div>
     </div>`;
@@ -131,6 +135,7 @@ function renderRelated(p) {
   grid.innerHTML = related.map(rp => {
     const imgSrc = rp.image || `assets/images/${rp.id}.jpg`;
     const col = COLLECTION_NAMES[rp.collectionId] || '';
+    const dp = window.getDisplayPrice(rp);
     return `
       <div class="product-card reveal" onclick="window.location.href='produto.html?id=${rp.id}'">
         <div class="product-card__image">
@@ -144,7 +149,10 @@ function renderRelated(p) {
           <h3 class="product-card__name">${rp.name}</h3>
           <p class="product-card__notes">${rp.notes}</p>
           <div class="product-card__footer">
-            <span class="product-card__price">${fmt.currency(rp.price)}</span>
+            <span class="product-card__price">
+              ${dp.hasDiscount ? `<span style="text-decoration:line-through;color:var(--text-muted);font-size:0.7em;display:block;">${fmt.currency(dp.original)}</span>` : ''}
+              ${fmt.currency(dp.finalPrice)}
+            </span>
             <button class="product-card__btn">Ver Detalhes</button>
           </div>
         </div>
@@ -163,7 +171,8 @@ function addToCartFromPage(productId) {
     btn.style.background = 'var(--gold-light)';
     setTimeout(() => {
       const p = DB.products.byId(productId);
-      btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Adicionar ao Orçamento — ${fmt.currency(p?.price || 0)}`;
+      const dp = p ? window.getDisplayPrice(p) : null;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Adicionar ao Orçamento — ${fmt.currency(dp?.finalPrice || 0)}`;
       btn.style.background = 'var(--gold)';
     }, 2000);
   }

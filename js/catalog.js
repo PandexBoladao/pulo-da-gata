@@ -119,6 +119,7 @@ function renderProducts() {
   grid.innerHTML = products.map((p, i) => {
     const imgSrc = p.image || `assets/images/${p.id}.jpg`;
     const col    = COLLECTION_NAMES[p.collectionId] || '';
+    const dp     = window.getDisplayPrice(p);
     return `
       <div class="product-card" style="animation-delay:${i * 0.06}s"
            onclick="window.location.href='produto.html?id=${p.id}'">
@@ -133,7 +134,10 @@ function renderProducts() {
           <h3 class="product-card__name">${p.name}</h3>
           <p class="product-card__notes">${p.notes}</p>
           <div class="product-card__footer">
-            <span class="product-card__price">${fmt.currency(p.price)}</span>
+            <span class="product-card__price">
+              ${dp.hasDiscount ? `<span style="text-decoration:line-through;color:var(--text-muted);font-size:0.7em;display:block;">${fmt.currency(dp.original)}</span>` : ''}
+              ${fmt.currency(dp.finalPrice)}
+            </span>
             <button class="product-card__btn"
               onclick="event.stopPropagation(); window.location.href='produto.html?id=${p.id}'">
               Ver Detalhes
