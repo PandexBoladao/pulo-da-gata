@@ -35,8 +35,19 @@ function initTabs() {
       if (tab === 'financeiro')   renderFinanceiro();
       if (tab === 'empresa')      loadEmpresaForm();
       if (tab === 'clientes')     renderClientes();
+      if (tab === 'mensagens')    renderMensagens();
       if (tab === 'calendario')   renderCalendar();
     });
+  });
+
+  // Atualiza badge de mensagens globalmente
+  updateAdminUnreadBadge();
+  window.addEventListener('chatUpdated', () => {
+    updateAdminUnreadBadge();
+    const activeTab = document.querySelector('.admin-nav__item.active');
+    if (activeTab && activeTab.dataset.tab === 'mensagens') {
+      renderMensagens();
+    }
   });
 }
 
@@ -1210,4 +1221,137 @@ function deleteEvent(id) {
   closeModal();
   renderCalendar();
   toast('Tarefa removida.');
+}
+
+// ══════════════════════════════════════════════════════════
+// MENSAGENS (CHAT)
+// ══════════════════════════════════════════════════════════
+
+let activeChatId = null;
+
+function updateAdminUnreadBadge() {
+  const allChats = DB.chat.getAll();
+  const unreadCount = Object.values(allChats).filter(c => c.unreadAdmin).length;
+  const badge = document.getElementById('adminGlobalUnreadBadge');
+  if (badge) {
+    if (unreadCount > 0) {
+      badge.textContent = unreadCount;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+}
+
+function renderMensagens() {
+  const allChats = DB.chat.getAll();
+  const listContainer = document.getElementById('adminChatList');
+  if (!listContainer) return;
+
+  // Ordenar por lastUpdated
+  const chatsArr = Object.values(allChats).sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated));
+
+  if (chatsArr.length === 0) {
+    listContainer.innerHTML = '<div style="padding:1rem; color:var(--text-muted); text-align:center;">Nenhuma conversa iniciada.</div>';
+    document.getElementById('adminChatEmpty').classList.remove('hidden');
+    document.getElementById('adminChatActive').classList.add('hidden');
+    return;
+  }
+
+  let html = '';
+  chatsArr.forEach(c => {
+    // Busca nome do cliente
+    let clientName = 'Visitante';
+    const crmClient = DB.crm.clientes.byId(c.clientId);
+    if (crmClient) clientName = crmClient.name;
+
+    const isActive = activeChatId === c.clientId ? 'background:rgba(200, 146, 42, 0.1); border-left:3px solid var(--gold);' : '';
+    const isUnread = c.unreadAdmin ? '<span style="background:var(--gold);width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;"></span>' : '';
+    const lastMsg = c.messages[c.messages.length - 1];
+    
+    html += `
+      <div style="padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); cursor:pointer; ${isActive}" onclick="openAdminChat('${c.clientId}')">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+          <strong style="color:var(--white);">${isUnread}${clientName}</strong>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          ${lastMsg.sender === 'admin' ? 'Você: ' : ''}${lastMsg.text}
+        </div>
+      </div>
+    `;
+  });
+
+  listContainer.innerHTML = html;
+
+  if (activeChatId) {
+    openAdminChat(activeChatId);
+  } else {
+    document.getElementById('adminChatEmpty').classList.remove('hidden');
+    document.getElementById('adminChatActive').classList.add('hidden');
+  }
+}
+
+function openAdminChat(clientId) {
+  activeChatId = clientId;
+  DB.chat.markAsRead(clientId, 'admin');
+  updateAdminUnreadBadge();
+
+  // Re-renderiza a lista para atualizar estado ativo/lido
+  const listContainer = document.getElementById('adminChatList');
+  const items = listContainer.children;
+  for (let i = 0; i < items.length; i++) {
+    items[i].style.background = '';
+    items[i].style.borderLeft = '';
+    if (items[i].getAttribute('onclick').includes(clientId)) {
+      items[i].style.background = 'rgba(200, 146, 42, 0.1)';
+      items[i].style.borderLeft = '3px solid var(--gold)';
+      const dot = items[i].querySelector('span[style*="width:8px"]');
+      if (dot) dot.remove();
+    }
+  }
+
+  document.getElementById('adminChatEmpty').classList.add('hidden');
+  document.getElementById('adminChatActive').classList.remove('hidden');
+
+  let clientName = 'Visitante';
+  const crmClient = DB.crm.clientes.byId(clientId);
+  if (crmClient) clientName = crmClient.name;
+  document.getElementById('adminChatClientName').textContent = clientName;
+
+  const conv = DB.chat.getConversation(clientId);
+  const body = document.getElementById('adminChatBody');
+  
+  body.innerHTML = conv.messages.map(m => {
+    const time = new Date(m.timestamp).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    let align = 'flex-start';
+    let bg = '#1f1d1a';
+    let color = 'var(--white)';
+    
+    if (m.sender === 'admin') {
+      align = 'flex-end';
+      bg = 'rgba(200, 146, 42, 0.15)';
+      color = 'var(--gold)';
+    }
+
+    return `
+      <div style="align-self:${align}; background:${bg}; color:${color}; padding:0.8rem 1rem; border-radius:8px; max-width:80%;">
+        <div style="font-size:0.9rem; line-height:1.4;">${m.text.replace(/\n/g, '<br>')}</div>
+        <div style="font-size:0.65rem; color:var(--text-muted); margin-top:4px; text-align:right;">${time}</div>
+      </div>
+    `;
+  }).join('');
+
+  body.scrollTop = body.scrollHeight;
+
+  const form = document.getElementById('adminChatForm');
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const input = document.getElementById('adminChatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    
+    DB.chat.sendMessage(clientId, 'admin', text);
+    input.value = '';
+    renderMensagens(); // Re-renderiza para atualizar lista (nova mensagem topo) e chat
+  };
 }

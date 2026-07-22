@@ -14,6 +14,7 @@ const DB = (() => {
     media:       'pdg_media',
     crm:         'pdg_crm',
     calendar:    'pdg_calendar',
+    chat:        'pdg_chat',
   };
 
   // ── UTILS ──────────────────────────────────────────
@@ -155,6 +156,7 @@ const DB = (() => {
     if (!get(KEYS.media))       set(KEYS.media,       {});
     if (!get(KEYS.crm))         set(KEYS.crm,         { clientes: [], pedidos: [] });
     if (!get(KEYS.calendar))    set(KEYS.calendar,    { events: [] });
+    if (!get(KEYS.chat))        set(KEYS.chat,        {});
   };
 
   const resetSeed = () => {
@@ -233,6 +235,55 @@ const DB = (() => {
     slots:    ()    => MEDIA_SLOTS,
     // Retorna src resolvida: media manager > fallback estático
     resolve:  (key, fallback) => media.get(key) || fallback || null,
+  };
+
+  // ── CHAT ─────────────────────────────────────────────
+  const chat = {
+    getAll: () => get(KEYS.chat) || {},
+    getConversation: (clientId) => {
+      const data = chat.getAll();
+      if (!data[clientId]) {
+        data[clientId] = {
+          clientId,
+          messages: [{
+            id: uid(),
+            sender: 'system',
+            text: 'Seja bem-vindo(a) ao Ateliê!\nNo momento, nossa equipe pode estar imersa no processo de criação artesanal das nossas peças. Por isso, este canal funciona de forma assíncrona: deixe sua dúvida ou solicitação abaixo que responderemos com todo o carinho o mais breve possível.',
+            timestamp: new Date().toISOString()
+          }],
+          lastUpdated: new Date().toISOString(),
+          unreadAdmin: false,
+          unreadClient: true
+        };
+        set(KEYS.chat, data);
+      }
+      return data[clientId];
+    },
+    sendMessage: (clientId, sender, text) => {
+      const data = chat.getAll();
+      const conv = data[clientId] || chat.getConversation(clientId);
+      conv.messages.push({
+        id: uid(),
+        sender,
+        text,
+        timestamp: new Date().toISOString()
+      });
+      conv.lastUpdated = new Date().toISOString();
+      if (sender === 'client') conv.unreadAdmin = true;
+      else if (sender === 'admin') conv.unreadClient = true;
+      data[clientId] = conv;
+      set(KEYS.chat, data);
+      window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { clientId } }));
+    },
+    markAsRead: (clientId, by) => {
+      const data = chat.getAll();
+      if (data[clientId]) {
+        if (by === 'admin') data[clientId].unreadAdmin = false;
+        if (by === 'client') data[clientId].unreadClient = false;
+        set(KEYS.chat, data);
+        window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { clientId } }));
+      }
+    }
   };
 
   // ── CART ───────────────────────────────────────────
@@ -462,5 +513,5 @@ const DB = (() => {
     }
   };
 
-  return { init, resetSeed, products, collections, media, cart, company, admin, financial, crm, calendar };
+  return { init, resetSeed, products, collections, media, cart, company, admin, financial, crm, calendar, chat };
 })();
