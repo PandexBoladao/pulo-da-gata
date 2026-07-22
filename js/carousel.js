@@ -28,7 +28,7 @@ function renderFeaturedCarousel() {
   
   // Slides
   featured.forEach((p, index) => {
-    const imgSrc = 'assets/images/carousel_placeholder.jpg';
+    const imgSrc = p.image || `assets/images/${p.id}.jpg`;
     
     let priceHtml = '';
     if (p.promoPrice && p.promoPrice < p.price) {
