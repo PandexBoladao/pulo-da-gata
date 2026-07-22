@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Conta — Pulo da Gata</title>
+  <meta name="description" content="Área exclusiva para clientes do Ateliê Pulo da Gata.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/conta.css">
+</head>
+<body>
+  <div id="navbarMount"></div>
+
+  <section class="conta-section">
+    <div class="conta-split">
+      <!-- Imagem Esquerda -->
+      <div class="conta-image">
+        <img src="assets/images/story.jpg" alt="Ateliê" onerror="this.src='assets/images/placeholder.jpg'">
+        <div class="conta-image__overlay">
+          <div class="conta-image__text">
+            <h2 class="t-headline" style="margin-bottom:1rem">Onde a Luz encontra o Legado</h2>
+            <p class="t-body">Acesse sua conta para ver seus níveis de fidelidade e orçamentos exclusivos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulários e Painel -->
+      <div class="conta-content" id="authContainer">
+        
+        <div class="conta-box" id="unloggedBox">
+          <div class="conta-box__header">
+            <p class="t-subtitle">Bem-vindo(a) ao Ateliê</p>
+            <h2 class="t-headline" style="font-size:2rem;margin-top:.5rem;">Acesse sua Conta</h2>
+          </div>
+
+          <div class="conta-tabs">
+            <button class="conta-tab active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+            <button class="conta-tab" id="tabRegister" onclick="switchTab('register')">Cadastrar</button>
+          </div>
+
+          <!-- LOGIN -->
+          <form class="conta-form" id="formLogin" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">E-mail</label>
+              <input type="email" id="loginEmail" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Senha</label>
+              <input type="password" id="loginPassword" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-gold-fill" style="margin-top:1rem;justify-content:center;">Entrar →</button>
+          </form>
+
+          <!-- REGISTER -->
+          <form class="conta-form hidden" id="formRegister" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="regName">Nome Completo</label>
+              <input type="text" id="regName" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">E-mail</label>
+              <input type="email" id="regEmail" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Telefone</label>
+              <input type="text" id="regPhone" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Senha</label>
+              <input type="password" id="regPassword" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-gold" style="margin-top:1rem;justify-content:center;">Criar Conta</button>
+          </form>
+        </div>
+
+        <!-- PAINEL LOGADO -->
+        <div class="conta-box hidden" id="loggedBox">
+          <div class="conta-box__header">
+            <p class="t-subtitle">Sua Conta</p>
+            <h2 class="t-headline" style="font-size:2rem;margin-top:.5rem;" id="clientNameTitle">Olá, Cliente</h2>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-card__title">Nível de Fidelidade</h3>
+            <div class="panel-card__level" id="clientLevelBadge">Básico</div>
+            <p class="panel-card__discount" id="clientDiscountText">0% de Desconto Automático</p>
+          </div>
+
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:2rem;" onclick="handleLogout()">Sair da Conta</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="libs/jspdf.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/conta.js"></script>
+</body>
+</html>

@@ -361,6 +361,39 @@ const DB = (() => {
       else sessionStorage.removeItem('pdg_client_session');
     },
     getDiscountForNivel: (nivel) => NIVEL_DISCOUNT[nivel] || 0,
+    auth: {
+      login: (email, password) => {
+        const clients = crm.clientes.all();
+        const client = clients.find(c => c.email === email && c.password === btoa(password));
+        if (client) {
+          crm.setLoggedClient(client.id);
+          return { success: true, client };
+        }
+        return { success: false, message: 'Email ou senha incorretos.' };
+      },
+      register: (userData) => {
+        const clients = crm.clientes.all();
+        if (clients.find(c => c.email === userData.email)) {
+          return { success: false, message: 'Email já cadastrado.' };
+        }
+        const newClient = {
+          id: uid(),
+          name: userData.name,
+          email: userData.email,
+          phone: userData.phone || '',
+          password: btoa(userData.password),
+          nivel: 'basico'
+        };
+        const d = crm.get();
+        d.clientes.push(newClient);
+        set(KEYS.crm, d);
+        crm.setLoggedClient(newClient.id);
+        return { success: true, client: newClient };
+      },
+      logout: () => {
+        crm.setLoggedClient(null);
+      }
+    },
     clientes: {
       all: () => crm.get().clientes,
       byId: id => crm.get().clientes.find(c => c.id === id) || null,
