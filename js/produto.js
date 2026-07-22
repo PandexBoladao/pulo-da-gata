@@ -165,6 +165,18 @@ function addToCartFromPage(productId) {
   DB.cart.add(productId);
   showToast('Adicionado ao orçamento!');
 
+  // Abrir o carrinho automaticamente
+  const sidebar = document.querySelector('.cart-sidebar');
+  const overlay = document.querySelector('.cart-sidebar__overlay');
+  if (sidebar) {
+    sidebar.classList.add('open');
+    if (overlay) overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // renderCart já foi chamado pelo evento cartUpdated se o sidebar estivesse aberto,
+    // mas como acabamos de abrir, chamamos manualmente para garantir.
+    if (typeof renderCart === 'function') renderCart();
+  }
+
   const btn = document.getElementById('addToCartBtn');
   if (btn) {
     btn.textContent = '✓ Adicionado!';
