@@ -20,6 +20,22 @@ const PDFGen = (() => {
         canvas.height = img.naturalHeight;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0);
+
+        try {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imgData.data;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i+1], b = data[i+2];
+            // Se o pixel for quase branco, torna-o transparente
+            if (r > 240 && g > 240 && b > 240) {
+              data[i+3] = 0;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+        } catch (e) {
+          // Ignora erro de CORS
+        }
+
         resolve(canvas.toDataURL('image/png'));
       };
       img.onerror = () => resolve(null);
@@ -51,7 +67,7 @@ const PDFGen = (() => {
     // ── LOGO ────────────────────────────────────────
     const logo = await getLogoBase64();
     if (logo) {
-      doc.addImage(logo, 'PNG', margin, 10, 50, 20, '', 'FAST');
+      doc.addImage(logo, 'PNG', margin, 12, 65, 26, '', 'FAST');
     } else {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(16);
@@ -66,27 +82,27 @@ const PDFGen = (() => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...MUTED);
-    doc.text(`ORÇAMENTO ${orcNum}`, W - margin, 16, { align: 'right' });
-    doc.text(today, W - margin, 22, { align: 'right' });
+    doc.text(`ORÇAMENTO ${orcNum}`, W - margin, 20, { align: 'right' });
+    doc.text(today, W - margin, 26, { align: 'right' });
 
     // ── DIVIDER ──────────────────────────────────────
     doc.setDrawColor(...GOLD);
     doc.setLineWidth(0.3);
-    doc.line(margin, 36, W - margin, 36);
+    doc.line(margin, 46, W - margin, 46);
 
     // ── TITLE ────────────────────────────────────────
     doc.setFont('times', 'italic');
     doc.setFontSize(22);
     doc.setTextColor(...WHITE);
-    doc.text('Orçamento Personalizado', W / 2, 48, { align: 'center' });
+    doc.text('Orçamento Personalizado', W / 2, 58, { align: 'center' });
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...MUTED);
-    doc.text('VELAS AROMÁTICAS ARTESANAIS DE LUXO', W / 2, 55, { align: 'center' });
+    doc.text('VELAS AROMÁTICAS ARTESANAIS DE LUXO', W / 2, 65, { align: 'center' });
 
     // ── TABLE HEADER ─────────────────────────────────
-    let y = 66;
+    let y = 76;
     doc.setFillColor(20, 18, 15);
     doc.rect(margin, y, W - 2 * margin, 9, 'F');
 
