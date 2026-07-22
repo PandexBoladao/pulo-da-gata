@@ -36,11 +36,12 @@
           </div>
 
           <div class="conta-tabs">
-            <button class="conta-tab active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+            <button class="conta-tab active" id="tabLogin" onclick="switchTab('login')">Cliente</button>
             <button class="conta-tab" id="tabRegister" onclick="switchTab('register')">Cadastrar</button>
+            <button class="conta-tab" id="tabAdmin" onclick="switchTab('admin')">Admin</button>
           </div>
 
-          <!-- LOGIN -->
+          <!-- LOGIN CLIENTE -->
           <form class="conta-form" id="formLogin" onsubmit="handleLogin(event)">
             <div class="form-group">
               <label for="loginEmail">E-mail</label>
@@ -72,6 +73,19 @@
               <input type="password" id="regPassword" class="form-input" required>
             </div>
             <button type="submit" class="btn btn-gold" style="margin-top:1rem;justify-content:center;">Criar Conta</button>
+          </form>
+
+          <!-- LOGIN ADMIN -->
+          <form class="conta-form hidden" id="formAdmin" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+              <label for="adminUser">Usuário Admin</label>
+              <input type="text" id="adminUser" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Senha</label>
+              <input type="password" id="adminPassword" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-gold-fill" style="margin-top:1rem;justify-content:center;">Acessar Painel →</button>
           </form>
         </div>
 

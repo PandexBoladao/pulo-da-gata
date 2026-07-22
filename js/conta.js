@@ -42,19 +42,31 @@ function checkLoginState() {
 function switchTab(tab) {
   const formLogin = document.getElementById('formLogin');
   const formRegister = document.getElementById('formRegister');
+  const formAdmin = document.getElementById('formAdmin');
+  
   const tabLogin = document.getElementById('tabLogin');
   const tabRegister = document.getElementById('tabRegister');
+  const tabAdmin = document.getElementById('tabAdmin');
 
+  // Hide all
+  formLogin.classList.add('hidden');
+  formRegister.classList.add('hidden');
+  if(formAdmin) formAdmin.classList.add('hidden');
+  
+  tabLogin.classList.remove('active');
+  tabRegister.classList.remove('active');
+  if(tabAdmin) tabAdmin.classList.remove('active');
+
+  // Show selected
   if (tab === 'login') {
     formLogin.classList.remove('hidden');
-    formRegister.classList.add('hidden');
     tabLogin.classList.add('active');
-    tabRegister.classList.remove('active');
-  } else {
-    formLogin.classList.add('hidden');
+  } else if (tab === 'register') {
     formRegister.classList.remove('hidden');
-    tabLogin.classList.remove('active');
     tabRegister.classList.add('active');
+  } else if (tab === 'admin') {
+    if(formAdmin) formAdmin.classList.remove('hidden');
+    if(tabAdmin) tabAdmin.classList.add('active');
   }
 }
 
@@ -80,6 +92,12 @@ function handleRegister(e) {
   const phone = document.getElementById('regPhone').value;
   const password = document.getElementById('regPassword').value;
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    showToast('Por favor, informe um e-mail válido (ex: seu@email.com).');
+    return;
+  }
+
   if (password.length < 4) {
     showToast('A senha deve ter pelo menos 4 caracteres.');
     return;
@@ -98,4 +116,19 @@ function handleLogout() {
   DB.crm.auth.logout();
   showToast('Desconectado com sucesso.');
   setTimeout(() => location.reload(), 800);
+}
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById('adminUser').value.trim();
+  const pass = document.getElementById('adminPassword').value;
+
+  if (DB.admin.checkPassword(user, pass)) {
+    DB.admin.login();
+    window.location.href = 'admin/dashboard.html';
+  } else {
+    showToast('Usuário ou senha de administrador incorretos.');
+    document.getElementById('adminPassword').value = '';
+    document.getElementById('adminPassword').focus();
+  }
 }
