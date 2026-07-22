@@ -192,6 +192,10 @@ function openProductModal(id = null) {
           <input type="number" class="admin-input" id="pPreco" step="0.01" value="${p?.price || ''}" required>
         </div>
         <div class="form-group">
+          <label class="form-label">Preço Promocional (R$)</label>
+          <input type="number" class="admin-input" id="pPromoPrice" step="0.01" value="${p?.promoPrice || ''}">
+        </div>
+        <div class="form-group">
           <label class="form-label">Família Olfativa</label>
           <select class="admin-input admin-select" id="pFamilia">
             ${['citrico','floral','amadeirado','oriental','couro'].map(f =>
@@ -219,6 +223,20 @@ function openProductModal(id = null) {
       <div class="form-group">
         <label class="form-label">Descrição / Storytelling</label>
         <textarea class="admin-input admin-textarea" id="pDesc" rows="4">${p?.description || ''}</textarea>
+      </div>
+      
+      <div class="admin-header" style="margin:2rem 0 1rem; border-top:1px solid var(--divider); padding-top:1.5rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.3rem;">Configurações de Destaque (Carrossel)</h3>
+      </div>
+      <div class="admin-form-grid">
+        <div class="form-group">
+          <label class="form-label">Ordem do Destaque (Ex: 1, 2, 3)</label>
+          <input type="number" class="admin-input" id="pFeaturedOrder" value="${p?.featuredOrder !== undefined ? p.featuredOrder : ''}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Texto de Destaque (Subtítulo)</label>
+          <input type="text" class="admin-input" id="pFeaturedText" value="${p?.featuredText || ''}" placeholder="Ex: Edição Limitada de Inverno">
+        </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
         <div class="form-group">
@@ -284,6 +302,9 @@ function saveProduct(e, id) {
     burnTime:        document.getElementById('pBurnTime').value.trim(),
     vessel:          document.getElementById('pVessel').value.trim(),
     weight:          document.getElementById('pWeight').value.trim(),
+    promoPrice:      document.getElementById('pPromoPrice').value ? parseFloat(document.getElementById('pPromoPrice').value) : null,
+    featuredOrder:   document.getElementById('pFeaturedOrder').value ? parseInt(document.getElementById('pFeaturedOrder').value, 10) : 0,
+    featuredText:    document.getElementById('pFeaturedText').value.trim(),
     description:     document.getElementById('pDesc').value.trim(),
     image:           window._editImgMain || null,
     imageSec:        window._editImgSec  || null,

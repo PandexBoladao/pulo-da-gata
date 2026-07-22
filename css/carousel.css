@@ -1,0 +1,158 @@
+/* =====================================================
+   FEATURED CAROUSEL (Banner Split)
+   ===================================================== */
+.featured-carousel {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  display: flex;
+  z-index: 1;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Esquerda: Imagem */
+.carousel-slide__img-wrap {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 6s ease-out;
+  transform: scale(1.05);
+}
+
+.carousel-slide.active .carousel-slide__img {
+  transform: scale(1);
+}
+
+/* Direita: Texto */
+.carousel-slide__content {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  background: linear-gradient(90deg, #0a0a0a 0%, #111111 100%);
+  position: relative;
+}
+
+.carousel-tag {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.carousel-title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.carousel-price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.carousel-price-old {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.carousel-price-new {
+  color: var(--gold);
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.carousel-price-regular {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.carousel-btn {
+  align-self: flex-start;
+  padding: 1rem 2rem;
+}
+
+/* Controles de Navegação (Dots) */
+.carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 40px;
+  height: 3px;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.carousel-dot.active {
+  background: var(--gold);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .featured-carousel {
+    flex-direction: column;
+    height: 600px;
+  }
+  .carousel-slide {
+    flex-direction: column;
+  }
+  .carousel-slide__img-wrap {
+    flex: 1.5;
+  }
+  .carousel-slide__content {
+    flex: 1;
+    padding: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+  .carousel-title {
+    font-size: 2rem;
+  }
+  .carousel-btn {
+    align-self: center;
+  }
+}

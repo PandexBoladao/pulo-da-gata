@@ -30,14 +30,14 @@ const DB = (() => {
       price: 189.90, description: 'Uma fragrância que evoca a magia das noites parisienses. Notas profundas e envolventes que permanecem na memória.',
       olfactiveFamily: 'amadeirado', notes: 'Oud, Sândalo, Âmbar Negro, Baunilha',
       burnTime: '60–70 horas', vessel: 'Pote de Vidro Âmbar', weight: '300g',
-      featured: true, active: true, image: 'assets/images/prod_c001.jpg', imageSec: null,
+      featured: true, featuredOrder: 1, featuredText: 'Lançamento de Inverno', promoPrice: 159.90, active: true, image: 'assets/images/prod_c001.jpg', imageSec: null,
     },
     {
       id: 'c002', collectionId: 'classica', name: 'Rosa Imperiale',
       price: 165.00, description: 'A essência da elegância floral. Uma rosa em plena floração, capturada para sempre.',
       olfactiveFamily: 'floral', notes: 'Rosa Turca, Peônia, Cedro Branco, Almíscar',
       burnTime: '55–65 horas', vessel: 'Pote de Cerâmica Branca', weight: '280g',
-      featured: true, active: true, image: 'assets/images/prod_c002.jpg', imageSec: null,
+      featured: true, featuredOrder: 2, featuredText: 'Edição Limitada', promoPrice: 140.00, active: true, image: 'assets/images/prod_c002.jpg', imageSec: null,
     },
     {
       id: 'c003', collectionId: 'classica', name: 'Bergamota & Ouro',
