@@ -24,7 +24,7 @@ function renderFeaturedCarousel() {
     return orderA - orderB;
   });
 
-  let html = `<div class="featured-carousel" id="featuredCarousel" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">`;
+  let html = `<div class="container" style="padding-top: calc(var(--navbar-h) + 2rem); margin-bottom: -1rem;"><div class="featured-carousel" id="featuredCarousel" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">`;
   
   // Slides
   featured.forEach((p, index) => {
@@ -66,7 +66,7 @@ function renderFeaturedCarousel() {
     html += `</div>`;
   }
 
-  html += `</div>`;
+  html += `</div></div>`; // Close featured-carousel and container
   mount.innerHTML = html;
 
   // Initialize auto-slide
