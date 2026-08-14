@@ -10,13 +10,13 @@
   // ── CONFIGURAÇÃO ──────────────────────────────────────
   // Ajuste OPACITY_MAX para tornar mais ou menos visível (0.0 – 1.0)
   const CFG = {
-    BLOB_COUNT:   28,     // Número de bolhas de luz (cobre a tela toda)
-    OPACITY_MAX:  0.055,  // Opacidade máxima de cada bolha — bem sutil
+    BLOB_COUNT:   35,     // Número de bolhas de luz (cobre a tela toda)
+    OPACITY_MAX:  0.13,   // Opacidade máxima de cada bolha
     SPEED_Y:      0.18,   // Velocidade de subida (px/frame)
     SPEED_X:      0.10,   // Deriva lateral máxima
     WOBBLE_FREQ:  0.0025, // Frequência da ondulação lateral
-    MIN_RADIUS:   120,    // Raio mínimo das bolhas (px)
-    MAX_RADIUS:   320,    // Raio máximo das bolhas (px)
+    MIN_RADIUS:   140,    // Raio mínimo das bolhas (px)
+    MAX_RADIUS:   400,    // Raio máximo das bolhas (px)
 
     // Paleta — tons quentes âmbar/laranja bem tênues
     COLORS: [
