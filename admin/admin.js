@@ -111,12 +111,12 @@ function renderProducts() {
       <tr style="${!isActive ? 'opacity:.45;' : ''}">
         <td>
           <div style="display:flex;align-items:center;gap:.7rem;">
-            ${p.image ? `<img src="${p.image}" style="width:36px;height:36px;object-fit:cover;border:1px solid var(--divider);">` : '<div style="width:36px;height:36px;background:var(--bg-elevated);border:1px solid var(--divider);"></div>'}
-            <span class="product-name">${p.name}</span>
+            ${p.image ? `<img src="${e(p.image)}" style="width:36px;height:36px;object-fit:cover;border:1px solid var(--divider);">` : '<div style="width:36px;height:36px;background:var(--bg-elevated);border:1px solid var(--divider);"></div>'}
+            <span class="product-name">${e(p.name)}</span>
           </div>
         </td>
-        <td><span class="badge">${col?.name || p.collectionId}</span></td>
-        <td>${p.olfactiveFamily}</td>
+        <td><span class="badge">${e(col?.name || p.collectionId)}</span></td>
+        <td>${e(p.olfactiveFamily)}</td>
         <td>${fmt.currency(p.price)}</td>
         <td>${cost > 0 ? fmt.currency(cost) : '—'}</td>
         <td class="${mClass}">${margin !== null ? margin + '%' : '—'}</td>

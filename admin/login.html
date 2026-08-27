@@ -123,8 +123,8 @@
     <form onsubmit="handleLogin(event)">
       <div class="login-field">
         <label class="login-label" for="loginUser">Usuário</label>
-        <input type="text" class="login-input" id="loginUser"
-          placeholder="admin" autocomplete="off">
+        <input type="email" class="login-input" id="loginUser"
+          placeholder="admin@pulodagata.com.br" autocomplete="email" required>
       </div>
       <div class="login-field">
         <label class="login-label" for="loginPwd">Senha</label>
@@ -147,19 +147,28 @@
       if (DB.admin.isLoggedIn()) window.location.href = 'dashboard.html';
     });
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const user = document.getElementById('loginUser').value.trim();
+      const user = document.getElementById('loginUser').value.trim(); // Agora será o email
       const pwd  = document.getElementById('loginPwd').value;
       const err  = document.getElementById('loginError');
+      const btn  = document.querySelector('.login-btn');
 
-      if (DB.admin.checkPassword(user, pwd)) {
-        DB.admin.login();
+      btn.disabled = true;
+      btn.innerHTML = 'Verificando...';
+      err.style.display = 'none';
+
+      const result = await DB.admin.login(user, pwd);
+
+      if (result.success) {
         window.location.href = 'dashboard.html';
       } else {
+        err.textContent = result.message || 'Credenciais inválidas.';
         err.style.display = 'block';
         document.getElementById('loginPwd').value = '';
         document.getElementById('loginPwd').focus();
+        btn.disabled = false;
+        btn.innerHTML = 'Entrar →';
       }
     }
   </script>

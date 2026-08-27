@@ -21,6 +21,15 @@ const DB = (() => {
   const uid = () => `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const get = key => { try { return JSON.parse(localStorage.getItem(key)) || null; } catch { return null; } };
   const set = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+  const escapeHTML = (str) => {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
 
   // ── SEED DATA ──────────────────────────────────────
   const SEED_PRODUCTS = [
@@ -429,13 +438,37 @@ const DB = (() => {
 
   // ── ADMIN ──────────────────────────────────────────
   const admin = {
-    checkPassword: (user, pwd) => {
-      const a = get(KEYS.admin) || SEED_ADMIN;
-      return user === a.username && btoa(pwd) === a.passwordHash;
+    login: async (email, password) => {
+      try {
+        const { auth, signInWithEmailAndPassword, db, doc, getDoc } = await import('/js/firebase-config.js');
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        
+        // Verificar se é admin
+        const adminDoc = await getDoc(doc(db, 'admins', user.uid));
+        if (adminDoc.exists() && adminDoc.data().role === 'admin') {
+          sessionStorage.setItem('pdg_admin_session', 'true');
+          sessionStorage.setItem('pdg_admin_uid', user.uid);
+          return { success: true };
+        } else {
+          // Deslogar imediatamente se não for admin
+          const { signOut } = await import('/js/firebase-config.js');
+          await signOut(auth);
+          return { success: false, message: 'Usuário não tem privilégios de administrador.' };
+        }
+      } catch (error) {
+        return { success: false, message: 'Credenciais inválidas.' };
+      }
     },
     isLoggedIn: () => sessionStorage.getItem('pdg_admin_session') === 'true',
-    login:      () => sessionStorage.setItem('pdg_admin_session', 'true'),
-    logout:     () => sessionStorage.removeItem('pdg_admin_session'),
+    logout: async () => {
+      try {
+        const { auth, signOut } = await import('/js/firebase-config.js');
+        await signOut(auth);
+      } catch(e) {}
+      sessionStorage.removeItem('pdg_admin_session');
+      sessionStorage.removeItem('pdg_admin_uid');
+    },
   };
 
   // ── FINANCIAL ──────────────────────────────────────
@@ -631,5 +664,5 @@ const DB = (() => {
     }
   };
 
-  return { init, resetSeed, products, collections, media, cart, company, admin, financial, crm, calendar, chat };
+  return { init, resetSeed, products, collections, media, cart, company, admin, financial, crm, calendar, chat, escapeHTML };
 })();
