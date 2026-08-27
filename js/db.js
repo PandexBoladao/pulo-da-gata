@@ -187,7 +187,7 @@ const DB = (() => {
     
     // Background Sync with Firebase (if active)
     try {
-      const { db, collection, getDocs, onSnapshot } = await import('./firebase-config.js');
+      const { db, collection, getDocs, onSnapshot } = await import('/js/firebase-config.js');
       const snap = await getDocs(collection(db, 'products'));
       if (!snap.empty) {
         const firestoreProducts = [];
@@ -256,7 +256,7 @@ const DB = (() => {
       
       // Firebase Sync
       try {
-        const { db, doc, setDoc } = await import('./firebase-config.js');
+        const { db, doc, setDoc } = await import('/js/firebase-config.js');
         await setDoc(doc(db, 'products', product.id), product);
       } catch (err) {
         console.warn('Firebase Sync falhou no save. Usando apenas localStorage.', err);
@@ -377,7 +377,7 @@ const DB = (() => {
     },
     syncFirebase: async (conv) => {
       try {
-        const { db, doc, setDoc } = await import('./firebase-config.js');
+        const { db, doc, setDoc } = await import('/js/firebase-config.js');
         await setDoc(doc(db, 'chats', conv.clientId), conv);
       } catch (err) {
         console.warn('Firebase Sync falhou no chat.', err);
@@ -514,7 +514,7 @@ const DB = (() => {
     auth: {
       login: async (email, password) => {
         try {
-          const { auth, signInWithEmailAndPassword, db, doc, getDoc } = await import('./firebase-config.js');
+          const { auth, signInWithEmailAndPassword, db, doc, getDoc } = await import('/js/firebase-config.js');
           const userCredential = await signInWithEmailAndPassword(auth, email, password);
           const user = userCredential.user;
           const docRef = doc(db, 'clientes', user.uid);
@@ -533,7 +533,7 @@ const DB = (() => {
       },
       register: async (userData) => {
         try {
-          const { auth, createUserWithEmailAndPassword, db, doc, setDoc } = await import('./firebase-config.js');
+          const { auth, createUserWithEmailAndPassword, db, doc, setDoc } = await import('/js/firebase-config.js');
           const userCredential = await createUserWithEmailAndPassword(auth, userData.email, userData.password);
           const user = userCredential.user;
           
@@ -557,7 +557,7 @@ const DB = (() => {
       },
       logout: async () => {
         try {
-          const { auth, signOut } = await import('./firebase-config.js');
+          const { auth, signOut } = await import('/js/firebase-config.js');
           await signOut(auth);
         } catch(e) {}
         crm.setLoggedClient(null);
