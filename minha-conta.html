@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Minha Conta — Pulo da Gata</title>
   <meta name="description" content="Área exclusiva para clientes do Ateliê Pulo da Gata.">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/conta.css">
-  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/global.css?v=1787773744196">
+  <link rel="stylesheet" href="css/components.css?v=1787773744196">
+  <link rel="stylesheet" href="css/conta.css?v=1787773744196">
+  <link rel="stylesheet" href="css/chat.css?v=1787773744196">
 </head>
 <body>
   <div id="navbarMount"></div>
@@ -20,7 +20,7 @@
         <img src="assets/images/story.jpg" alt="Ateliê" onerror="this.src='assets/images/placeholder.jpg'">
         <div class="conta-image__overlay">
           <div class="conta-image__text">
-            <h2 class="t-headline" style="margin-bottom:1rem">Onde a Luz encontra o Legado</h2>
+            <h2 class="t-headline mb-1">Onde a Luz encontra o Legado</h2>
             <p class="t-body">Acesse sua conta para ver seus níveis de fidelidade e orçamentos exclusivos.</p>
           </div>
         </div>
@@ -32,12 +32,11 @@
         <div class="conta-box" id="unloggedBox">
           <div class="conta-box__header">
             <p class="t-subtitle">Bem-vindo(a) ao Ateliê</p>
-            <h2 class="t-headline" style="font-size:2rem;margin-top:.5rem;">Acesse sua Conta</h2>
+            <h2 class="t-headline fs-2 mt-0-5">Acesse sua Conta</h2>
           </div>
 
           <div class="conta-tabs">
             <button class="conta-tab active" id="tabLogin" onclick="switchTab('login')">Cliente</button>
-            <button class="conta-tab" id="tabRegister" onclick="switchTab('register')">Cadastrar</button>
             <button class="conta-tab" id="tabAdmin" onclick="switchTab('admin')">Admin</button>
           </div>
 
@@ -51,7 +50,10 @@
               <label for="loginPassword">Senha</label>
               <input type="password" id="loginPassword" class="form-input" required>
             </div>
-            <button type="submit" class="btn btn-gold-fill" style="margin-top:1rem;justify-content:center;">Entrar →</button>
+            <div class="form-group form-group--switch">
+              <a href="#" onclick="switchTab('register'); return false;" class="form-link-switch">Ainda não tem conta? <strong>Cadastre-se</strong></a>
+            </div>
+            <button type="submit" class="btn btn-gold-fill mt-1 justify-center">Entrar →</button>
           </form>
 
           <!-- REGISTER -->
@@ -72,7 +74,10 @@
               <label for="regPassword">Senha</label>
               <input type="password" id="regPassword" class="form-input" required>
             </div>
-            <button type="submit" class="btn btn-gold" style="margin-top:1rem;justify-content:center;">Criar Conta</button>
+            <div class="form-group form-group--switch">
+              <a href="#" onclick="switchTab('login'); return false;" class="form-link-switch">Já tem uma conta? <strong>Faça Login</strong></a>
+            </div>
+            <button type="submit" class="btn btn-gold mt-1 justify-center">Criar Conta</button>
           </form>
 
           <!-- LOGIN ADMIN -->
@@ -85,7 +90,7 @@
               <label for="adminPassword">Senha</label>
               <input type="password" id="adminPassword" class="form-input" required>
             </div>
-            <button type="submit" class="btn btn-gold-fill" style="margin-top:1rem;justify-content:center;">Acessar Painel →</button>
+            <button type="submit" class="btn btn-gold-fill mt-1 justify-center">Acessar Painel →</button>
           </form>
         </div>
 
@@ -93,7 +98,7 @@
         <div class="conta-box hidden" id="loggedBox">
           <div class="conta-box__header">
             <p class="t-subtitle">Sua Conta</p>
-            <h2 class="t-headline" style="font-size:2rem;margin-top:.5rem;" id="clientNameTitle">Olá, Cliente</h2>
+            <h2 class="t-headline fs-2 mt-0-5" id="clientNameTitle">Olá, Cliente</h2>
           </div>
 
           <div class="panel-card">
@@ -102,7 +107,7 @@
             <p class="panel-card__discount" id="clientDiscountText">0% de Desconto Automático</p>
           </div>
 
-          <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:2rem;" onclick="handleLogout()">Sair da Conta</button>
+          <button class="btn btn-ghost w-100 justify-center mt-2" onclick="handleLogout()">Sair da Conta</button>
         </div>
 
       </div>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clube da Chama — Pulo da Gata</title>
+  <meta name="description" content="Assine o Clube da Chama e receba velas exclusivas mensalmente.">
+  <link rel="stylesheet" href="css/global.css?v=1787773744196">
+  <link rel="stylesheet" href="css/components.css?v=1787773744196">
+  <style>
+    .clube-hero {
+      margin-top: var(--navbar-h);
+      padding: 8rem 0 4rem;
+      background: var(--bg);
+      text-align: center;
+    }
+    .clube-benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+    .benefit-card {
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--divider);
+      text-align: center;
+    }
+    .benefit-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .benefit-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .benefit-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .clube-cta {
+      background: linear-gradient(135deg, #1a1a0a 0%, #111 100%);
+      padding: 4rem 2rem;
+      border: 1px solid var(--gold-border);
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="navbarMount"></div>
+
+  <section class="clube-hero">
+    <div class="container">
+      <p class="t-subtitle reveal">Clube de Assinatura</p>
+      <h1 class="t-headline reveal ad-15 mt-1 mb-1-5">Clube da Chama</h1>
+      <p class="t-body reveal ad-30 max-w-600 mx-auto">A arte da perfumaria no conforto do seu lar. Receba mensalmente uma vela aromática de luxo, curada especialmente para a estação, junto com presentes exclusivos e acesso antecipado a lançamentos.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="clube-benefits">
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">🎁</div>
+          <h4>Caixa Mensal</h4>
+          <p>Todo mês uma fragrância diferente, selecionada pelos nossos perfumistas para harmonizar com a estação.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">✨</div>
+          <h4>Acessórios de Luxo</h4>
+          <p>No primeiro mês, receba um aparador de pavio e fósforos longos como presente de boas-vindas.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">💎</div>
+          <h4>Membro VIP</h4>
+          <p>Descontos de 15% em todas as compras avulsas no catálogo e acesso antecipado a edições limitadas.</p>
+        </div>
+      </div>
+
+      <div class="clube-cta reveal">
+        <h2 class="t-headline mb-1-5">Acenda a Primeira Chama</h2>
+        <p class="text-muted mb-2-5 max-w-500 mx-auto">Junte-se a um grupo exclusivo de amantes da alta perfumaria e transforme o seu lar em um refúgio sensorial contínuo.</p>
+        <button class="btn btn-gold-fill btn-xl" onclick="showToast('O Clube da Chama será lançado em breve! Aguarde novidades.')">Entrar para a Lista de Espera</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/flame.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -55,12 +55,17 @@
   justify-content: center;
   align-items: center;
   padding: 3rem 1.5rem;
-  background-color: var(--bg-card);
+  background-color: var(--bg);
 }
 
 .conta-box {
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  background: var(--bg-card);
+  padding: 3rem 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-mac);
+  border: 1px solid var(--divider);
 }
 
 .conta-box__header {
@@ -129,6 +134,18 @@
   color: var(--text-muted);
 }
 
+.form-group--switch {
+  text-align: right;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+.form-link-switch {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
 .form-input {
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.1);
@@ -136,14 +153,16 @@
   padding: 0.8rem 1rem;
   font-family: var(--font-primary);
   font-size: 1rem;
-  border-radius: 4px;
-  transition: border-color 0.3s ease, background 0.3s ease;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .form-input:focus {
   outline: none;
   border-color: var(--gold);
   background: rgba(255,255,255,0.05);
+  box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.2), inset 0 2px 4px rgba(0,0,0,0.2);
 }
 
 /* ── PAINEL DO CLIENTE (LOGADO) ────────────────────── */
@@ -151,8 +170,9 @@
   background: rgba(200, 146, 42, 0.05);
   border: 1px solid rgba(200, 146, 42, 0.2);
   padding: 2rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-align: center;
+  box-shadow: var(--shadow-mac);
 }
 
 .panel-card__title {

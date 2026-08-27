@@ -29,6 +29,8 @@ function initProductPage() {
 
   renderHero(product);
   renderSpecs(product);
+  renderPyramid(product);
+  renderReviews(product);
   renderRelated(product);
 }
 
@@ -124,6 +126,60 @@ function renderSpecs(p) {
       <span class="produto-specs__key">${k}</span>
       <span class="produto-specs__val">${v}</span>
     </div>`).join('');
+}
+
+// ── PYRAMID ────────────────────────────────────────────
+function renderPyramid(p) {
+  const section = document.getElementById('produtoPyramid');
+  if (!section) return;
+
+  if (p.topNotes && p.middleNotes && p.baseNotes && p.topNotes !== '-') {
+    section.style.display = 'block';
+    document.getElementById('topNotesText').textContent = p.topNotes;
+    document.getElementById('middleNotesText').textContent = p.middleNotes;
+    document.getElementById('baseNotesText').textContent = p.baseNotes;
+  } else {
+    section.style.display = 'none';
+  }
+}
+
+// ── REVIEWS ────────────────────────────────────────────
+function renderReviews(p) {
+  const grid = document.getElementById('reviewsGrid');
+  if (!grid) return;
+  
+  if (p.collectionId === 'acessorios') {
+    document.getElementById('produtoReviews').style.display = 'none';
+    return;
+  }
+
+  // Dados fictícios simulando avaliações baseadas no produto
+  const reviews = [
+    {
+      author: 'Camila Silva',
+      city: 'São Paulo, SP',
+      text: `A ${p.name} superou todas as minhas expectativas. O perfume exala pela casa toda mesmo apagada. Impressionante o cuidado com a embalagem!`,
+      img: 'assets/images/placeholder.jpg'
+    },
+    {
+      author: 'Juliana Costa',
+      city: 'Rio de Janeiro, RJ',
+      text: 'Experiência de luxo do início ao fim. Comprei para presentear e acabei ficando para mim. Queima super limpa e as notas de fundo são deliciosas.',
+      img: 'assets/images/placeholder.jpg'
+    }
+  ];
+
+  grid.innerHTML = reviews.map(r => `
+    <div class="review-card reveal">
+      <img src="${r.img}" alt="Review ${r.author}" class="review-image">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="review-author">
+        ${r.author}
+        <span>${r.city}</span>
+      </div>
+    </div>
+  `).join('');
 }
 
 // ── RELATED ────────────────────────────────────────────

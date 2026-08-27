@@ -2,16 +2,16 @@
    PULO DA GATA — catalog.js
    ===================================================== */
 
-let COLLECTION_NAMES = {};
-let COLLECTION_DESCS = {};
+let _colNames = {};
+let _colDescs = {};
 
 let activeCollection = 'todos';
 let activeFamily     = 'todos';
 
 function buildCollectionMaps() {
   DB.collections.all().forEach(c => {
-    COLLECTION_NAMES[c.id] = c.name;
-    COLLECTION_DESCS[c.id] = c.description || '';
+    _colNames[c.id] = c.name;
+    _colDescs[c.id] = c.description || '';
   });
 }
 
@@ -85,8 +85,8 @@ function updateHero() {
     if (descEl)  descEl.textContent  = 'Explore nossa curadoria completa de fragrâncias artesanais de luxo.';
   } else {
     if (labelEl) labelEl.textContent = 'Coleção';
-    if (titleEl) titleEl.textContent = COLLECTION_NAMES[activeCollection];
-    if (descEl)  descEl.textContent  = COLLECTION_DESCS[activeCollection];
+    if (titleEl) titleEl.textContent = _colNames[activeCollection];
+    if (descEl)  descEl.textContent  = _colDescs[activeCollection];
   }
 
   // Update URL without reload
@@ -121,7 +121,7 @@ function renderProducts() {
 
   grid.innerHTML = products.map((p, i) => {
     const imgSrc = p.image || `assets/images/${p.id}.jpg`;
-    const col    = COLLECTION_NAMES[p.collectionId] || '';
+    const col    = _colNames[p.collectionId] || '';
     const dp     = window.getDisplayPrice(p);
     return `
       <div class="product-card" style="animation-delay:${i * 0.06}s"

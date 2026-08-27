@@ -151,6 +151,47 @@ function renderCart() {
       </div>`;
   }).join('');
 
+  // Upsell Inteligente
+  const hasMatches = items.some(i => i.productId === 'a001');
+  const hasTrimmer = items.some(i => i.productId === 'a002');
+  
+  if (!hasMatches || !hasTrimmer) {
+    let upsellHTML = `<div class="cart-upsell">
+      <p class="cart-upsell__title">Complete seu Ritual</p>
+      <div class="cart-upsell__list">`;
+      
+    if (!hasMatches) {
+      const match = DB.products.byId('a001');
+      if (match) {
+        upsellHTML += `
+          <div class="cart-upsell__item">
+            <div class="cart-upsell__info">
+              <span>${match.name}</span>
+              <span class="cart-upsell__price">+ ${fmt.currency(match.price)}</span>
+            </div>
+            <button onclick="DB.cart.add('a001')" class="cart-upsell__add">Adicionar</button>
+          </div>`;
+      }
+    }
+    
+    if (!hasTrimmer) {
+      const trimmer = DB.products.byId('a002');
+      if (trimmer) {
+        upsellHTML += `
+          <div class="cart-upsell__item">
+            <div class="cart-upsell__info">
+              <span>${trimmer.name}</span>
+              <span class="cart-upsell__price">+ ${fmt.currency(trimmer.price)}</span>
+            </div>
+            <button onclick="DB.cart.add('a002')" class="cart-upsell__add">Adicionar</button>
+          </div>`;
+      }
+    }
+    
+    upsellHTML += `</div></div>`;
+    body.innerHTML += upsellHTML;
+  }
+
   if (total) total.textContent = fmt.currency(DB.cart.total());
 }
 
@@ -168,6 +209,8 @@ function showToast(msg, duration = 2800) {
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => toast.classList.remove('show'), duration);
 }
+
+// ── WHATSAPP (REMOVED) ──────────────────────────────
 
 // ── REVEAL ON SCROLL ──────────────────────────────────
 function initReveal() {
@@ -216,7 +259,7 @@ function navbarHTML(activePage = '') {
 <nav class="navbar" id="navbar">
   <div class="navbar__inner">
     <a href="index.html" class="navbar__logo">
-      <img src="assets/logo/logo.png" alt="Pulo da Gata" onerror="this.style.display='none'">
+      <img src="assets/logo/logo_transparente.png" alt="Pulo da Gata" onerror="this.style.display='none'">
     </a>
     <div class="navbar__menu">
       <a href="index.html" ${activePage==='home'?'class="active"':''}>Home</a>
@@ -300,7 +343,7 @@ function footerHTML() {
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo/logo.png" alt="Pulo da Gata" onerror="this.style.display='none'">
+        <img src="assets/logo/logo_transparente.png" alt="Pulo da Gata" onerror="this.style.display='none'">
         <p>${co.tagline}</p>
         <div class="footer__social">
           <a href="#" aria-label="Instagram">
@@ -360,5 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initNavbar();
   initCartSidebar();
+
   initReveal();
 });

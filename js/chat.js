@@ -123,7 +123,10 @@ const ChatWidget = (() => {
 
     // Escuta atualizações do DB
     window.addEventListener('chatUpdated', (e) => {
-      if (e.detail.clientId === clientId) {
+      if (e.detail.clientId === clientId || e.detail.sync) {
+        if (isOpen && clientId) {
+          DB.chat.markAsRead(clientId, 'client');
+        }
         renderMessages();
       }
     });

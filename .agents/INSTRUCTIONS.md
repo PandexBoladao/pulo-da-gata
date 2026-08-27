@@ -54,7 +54,7 @@ Antes de subir qualquer coisa, executar uma varredura completa no projeto buscan
 
 **SEMPRE** perguntar ao usuário antes de executar qualquer push ou deploy:
 
-> "Confirme: o deploy será feito na conta **lmlucasgouvea@gmail.com**?
+> "Confirme: o deploy será feito na conta **<lmlucasgouvea@gmail.com>**?
 >
 > - GitHub: `PandexBoladao/pulo-da-gata`
 > - Firebase: projeto `pulo-da-gata`"
@@ -92,7 +92,7 @@ Após o deploy, confirmar:
 
 | Projeto | Diretório | GitHub | Firebase | Email |
 | --- | --- | --- | --- | --- |
-| **O Pulo da Gata** | `c:\o pulo da gata` | `PandexBoladao/pulo-da-gata` | `pulo-da-gata` | lmlucasgouvea@gmail.com |
+| **O Pulo da Gata** | `c:\o pulo da gata` | `PandexBoladao/pulo-da-gata` | `pulo-da-gata` | <lmlucasgouvea@gmail.com> |
 | Sistema de Máquinas | `c:\MAQUINA` | separado | `sistema-de-maquina` | separado |
 
 **Estes projetos NUNCA se cruzam.**

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard — Pulo da Gata Admin</title>
-  <link rel="stylesheet" href="../css/global.css?v=2">
-  <link rel="stylesheet" href="admin.css?v=2">
+  <link rel="stylesheet" href="../css/global.css?v=1787771093949">
+  <link rel="stylesheet" href="admin.css?v=1787771093949">
 </head>
 <body>
 
@@ -13,7 +13,7 @@
     <!-- SIDEBAR -->
     <aside class="admin-sidebar">
       <div class="admin-sidebar__logo">
-        <img src="../assets/logo/logo.png" alt="Pulo da Gata" onerror="this.style.display='none'">
+        <img src="../assets/logo/logo_transparente.png" alt="Pulo da Gata" onerror="this.style.display='none'">
       </div>
       <nav class="admin-nav">
         <button class="admin-nav__item active" data-tab="produtos">
@@ -67,7 +67,6 @@
     <!-- MAIN CONTENT -->
     <main class="admin-main">
 
-      <!-- ═══ TAB: MENSAGENS ═══ -->
       <div class="admin-tab" id="tab-mensagens">
         <div class="admin-header">
           <div>
@@ -76,26 +75,26 @@
           </div>
         </div>
         
-        <div class="admin-chat-layout" class="admin-chat-layout">
+        <div class="admin-chat-layout">
           <!-- Lista de Conversas -->
-          <div class="admin-chat-list" class="admin-chat-list" id="adminChatList">
+          <div class="admin-chat-list" id="adminChatList">
             <!-- Renderizado via JS -->
           </div>
           
           <!-- Janela da Conversa Ativa -->
-          <div class="admin-chat-view" class="admin-chat-view">
+          <div class="admin-chat-view">
             <div id="adminChatEmpty" class="adminChatEmpty">
               Selecione uma conversa ao lado.
             </div>
             
             <div id="adminChatActive" class="adminChatActive hidden">
-              <div class="admin-chat-header" class="admin-chat-header">
+              <div class="admin-chat-header">
                 <h3 id="adminChatClientName" class="adminChatClientName">Cliente</h3>
               </div>
-              <div class="admin-chat-body" id="adminChatBody" class="admin-chat-body">
+              <div class="admin-chat-body" id="adminChatBody">
                 <!-- Mensagens -->
               </div>
-              <div class="admin-chat-footer" class="admin-chat-footer">
+              <div class="admin-chat-footer">
                 <form id="adminChatForm" class="adminChatForm">
                   <input type="text" id="adminChatInput" class="adminChatInput" placeholder="Escreva sua resposta..." autocomplete="off" required>
                   <button type="submit" class="btn btn-gold adminChatBtn">Enviar</button>

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Produto — Pulo da Gata</title>
   <meta name="description" content="Detalhes do produto - Pulo da Gata">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/produto.css">
-  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/global.css?v=1787773744196">
+  <link rel="stylesheet" href="css/components.css?v=1787773744196">
+  <link rel="stylesheet" href="css/produto.css?v=1787773744196">
+  <link rel="stylesheet" href="css/chat.css?v=1787773744196">
 </head>
 <body>
   <div id="navbarMount"></div>
@@ -49,7 +49,7 @@
   </section>
 
   <!-- PRODUCT QUOTE -->
-  <section class="produto-quote" id="produtoQuote" style="display:none;">
+  <section class="produto-quote d-none" id="produtoQuote">
     <div class="produto-quote__split">
       <div class="produto-quote__image">
         <img id="produtoQuoteImg" src="" alt="">
@@ -65,12 +65,46 @@
     </div>
   </section>
 
+  <!-- OLFACTORY PYRAMID -->
+  <section class="produto-pyramid section-sm d-none" id="produtoPyramid">
+    <div class="container">
+      <h2 class="t-subtitle text-center mb-2-5">Pirâmide Olfativa</h2>
+      <div class="pyramid-grid">
+        <div class="pyramid-tier reveal">
+          <div class="pyramid-icon">🌬️</div>
+          <h4>Notas de Saída</h4>
+          <p id="topNotesText">--</p>
+        </div>
+        <div class="pyramid-tier reveal">
+          <div class="pyramid-icon">❤️</div>
+          <h4>Notas de Corpo</h4>
+          <p id="middleNotesText">--</p>
+        </div>
+        <div class="pyramid-tier reveal">
+          <div class="pyramid-icon">🪵</div>
+          <h4>Notas de Fundo</h4>
+          <p id="baseNotesText">--</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SPECIFICATIONS -->
   <section class="produto-specs section-sm">
     <div class="container">
-      <h2 class="t-subtitle" style="text-align:center; margin-bottom:2.5rem;">Especificações</h2>
+      <h2 class="t-subtitle text-center mb-2-5">Especificações</h2>
       <div class="produto-specs__table" id="produtoSpecs">
         <!-- injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="produto-reviews section-sm bg-card" id="produtoReviews">
+    <div class="container">
+      <h2 class="t-headline text-center mb-2-5">A Voz do Ateliê</h2>
+      <div class="reviews-grid" id="reviewsGrid">
+        <!-- Injetado via JS para simulação -->
       </div>
     </div>
   </section>
@@ -81,7 +115,7 @@
       <div class="section-header">
         <div>
           <p class="t-subtitle">Você também pode gostar</p>
-          <h2 class="t-headline" style="margin-top:.5rem;">Outras Peças</h2>
+          <h2 class="t-headline mt-0-5">Outras Peças</h2>
         </div>
         <a href="catalogo.html" class="btn btn-ghost">Ver Catálogo →</a>
       </div>

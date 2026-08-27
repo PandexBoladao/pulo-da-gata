@@ -25,9 +25,6 @@ const COLLECTION_GRADIENTS = {
 };
 
 function initPage() {
-  // Reset seed para garantir imagens atualizadas
-  DB.resetSeed();
-
   // Inject navbar and footer
   document.getElementById('navbarMount').innerHTML = navbarHTML('home');
   document.getElementById('footerMount').innerHTML = footerHTML();
@@ -37,7 +34,7 @@ function initPage() {
   renderFeatured();
   initParticles();
   updateStoryText();
-  
+
   // Inicia animações para elementos criados dinamicamente
   initReveal();
 }
@@ -45,20 +42,20 @@ function initPage() {
 // ── APPLY MEDIA MANAGER IMAGES ───────────────────────
 // Sobrescreve imagens de fundo com o que foi enviado pelo admin
 function applyMediaImages() {
-  const heroBg   = DB.media.get('hero_bg');
-  const storyBg  = DB.media.get('story_bg');
-  const newsrBg  = DB.media.get('newsletter_bg');
+  const heroBg  = DB.media.get('hero_bg');
+  const storyBg = DB.media.get('story_bg');
+  const newsrBg = DB.media.get('newsletter_bg');
 
   if (heroBg) {
     const hero = document.querySelector('.hero__bg');
     if (hero) hero.style.backgroundImage = `linear-gradient(to bottom, rgba(8,8,8,0) 0%, rgba(8,8,8,0.95) 100%), url('${heroBg}')`;
   }
   if (storyBg) {
-    const img = document.querySelector('.story__image img');
+    const img = document.querySelector('.story-split__image img');
     if (img) img.src = storyBg;
   }
   if (newsrBg) {
-    const img = document.querySelector('.newsletter__image img');
+    const img = document.querySelector('.newsletter-split__image img');
     if (img) img.src = newsrBg;
   }
 }

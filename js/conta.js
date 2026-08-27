@@ -49,43 +49,50 @@ function switchTab(tab) {
   const tabAdmin = document.getElementById('tabAdmin');
 
   // Hide all
-  formLogin.classList.add('hidden');
-  formRegister.classList.add('hidden');
+  if(formLogin) formLogin.classList.add('hidden');
+  if(formRegister) formRegister.classList.add('hidden');
   if(formAdmin) formAdmin.classList.add('hidden');
   
-  tabLogin.classList.remove('active');
-  tabRegister.classList.remove('active');
+  if(tabLogin) tabLogin.classList.remove('active');
+  if(tabRegister) tabRegister.classList.remove('active');
   if(tabAdmin) tabAdmin.classList.remove('active');
 
   // Show selected
   if (tab === 'login') {
-    formLogin.classList.remove('hidden');
-    tabLogin.classList.add('active');
+    if(formLogin) formLogin.classList.remove('hidden');
+    if(tabLogin) tabLogin.classList.add('active');
   } else if (tab === 'register') {
-    formRegister.classList.remove('hidden');
-    tabRegister.classList.add('active');
+    if(formRegister) formRegister.classList.remove('hidden');
+    if(tabRegister) tabRegister.classList.add('active');
   } else if (tab === 'admin') {
     if(formAdmin) formAdmin.classList.remove('hidden');
     if(tabAdmin) tabAdmin.classList.add('active');
   }
 }
 
-function handleLogin(e) {
+async function handleLogin(e) {
   e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+  btn.textContent = 'Aguarde...';
+  btn.disabled = true;
+
   const email = document.getElementById('loginEmail').value;
   const pass = document.getElementById('loginPassword').value;
 
-  const res = DB.crm.auth.login(email, pass);
+  const res = await DB.crm.auth.login(email, pass);
   if (res.success) {
     showToast('Login realizado com sucesso!');
     // Recarrega a página para atualizar a navbar e mostrar o painel
     setTimeout(() => location.reload(), 800);
   } else {
+    btn.textContent = originalText;
+    btn.disabled = false;
     showToast(res.message || 'Erro ao fazer login.');
   }
 }
 
-function handleRegister(e) {
+async function handleRegister(e) {
   e.preventDefault();
   const name = document.getElementById('regName').value;
   const email = document.getElementById('regEmail').value;
@@ -98,22 +105,29 @@ function handleRegister(e) {
     return;
   }
 
-  if (password.length < 4) {
-    showToast('A senha deve ter pelo menos 4 caracteres.');
+  if (password.length < 6) {
+    showToast('A senha deve ter pelo menos 6 caracteres.');
     return;
   }
 
-  const res = DB.crm.auth.register({ name, email, phone, password });
+  const btn = e.target.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+  btn.textContent = 'Aguarde...';
+  btn.disabled = true;
+
+  const res = await DB.crm.auth.register({ name, email, phone, password });
   if (res.success) {
     showToast('Conta criada com sucesso!');
     setTimeout(() => location.reload(), 800);
   } else {
+    btn.textContent = originalText;
+    btn.disabled = false;
     showToast(res.message || 'Erro ao criar conta.');
   }
 }
 
-function handleLogout() {
-  DB.crm.auth.logout();
+async function handleLogout() {
+  await DB.crm.auth.logout();
   showToast('Desconectado com sucesso.');
   setTimeout(() => location.reload(), 800);
 }

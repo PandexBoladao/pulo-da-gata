@@ -29,6 +29,7 @@ const DB = (() => {
       id: 'c001', collectionId: 'classica', name: 'Noir de Minuit',
       price: 189.90, description: 'Uma fragrância que evoca a magia das noites parisienses. Notas profundas e envolventes que permanecem na memória.',
       olfactiveFamily: 'amadeirado', notes: 'Oud, Sândalo, Âmbar Negro, Baunilha',
+      topNotes: 'Pimenta Preta, Bergamota', middleNotes: 'Rosa Negra, Oud', baseNotes: 'Sândalo, Âmbar Negro, Baunilha',
       burnTime: '60–70 horas', vessel: 'Pote de Vidro Âmbar', weight: '300g',
       featured: true, featuredOrder: 1, featuredText: 'Lançamento de Inverno', promoPrice: 159.90, active: true, image: 'assets/images/prod_c001.jpg', imageSec: null,
     },
@@ -36,6 +37,7 @@ const DB = (() => {
       id: 'c002', collectionId: 'classica', name: 'Rosa Imperiale',
       price: 165.00, description: 'A essência da elegância floral. Uma rosa em plena floração, capturada para sempre.',
       olfactiveFamily: 'floral', notes: 'Rosa Turca, Peônia, Cedro Branco, Almíscar',
+      topNotes: 'Folhas Verdes, Lírio do Vale', middleNotes: 'Rosa Turca, Peônia', baseNotes: 'Cedro Branco, Almíscar',
       burnTime: '55–65 horas', vessel: 'Pote de Cerâmica Branca', weight: '280g',
       featured: true, featuredOrder: 2, featuredText: 'Edição Limitada', promoPrice: 140.00, active: true, image: 'assets/images/prod_c002.jpg', imageSec: null,
     },
@@ -43,6 +45,7 @@ const DB = (() => {
       id: 'c003', collectionId: 'classica', name: 'Bergamota & Ouro',
       price: 155.00, description: 'Frescor cítrico com profundidade dourada. O equilíbrio perfeito entre leveza e sofisticação.',
       olfactiveFamily: 'citrico', notes: 'Bergamota, Limão Siciliano, Âmbar, Benjoim',
+      topNotes: 'Bergamota, Limão Siciliano', middleNotes: 'Flor de Laranjeira, Jasmim', baseNotes: 'Âmbar, Benjoim',
       burnTime: '50–60 horas', vessel: 'Pote de Vidro Transparente', weight: '260g',
       featured: false, active: true, image: 'assets/images/prod_c001.jpg', imageSec: null,
     },
@@ -50,6 +53,7 @@ const DB = (() => {
       id: 'c004', collectionId: 'classica', name: 'Velvet Oud',
       price: 210.00, description: 'O lendário Oud transformado em ritual sensorial. Intenso, misterioso e inesquecível.',
       olfactiveFamily: 'oriental', notes: 'Oud, Safran, Rosa, Patchouli, Sândalo',
+      topNotes: 'Açafrão, Cravo', middleNotes: 'Rosa Damascena, Oud', baseNotes: 'Patchouli, Sândalo, Couro',
       burnTime: '65–75 horas', vessel: 'Pote de Vidro Escurecido', weight: '320g',
       featured: true, active: true, image: 'assets/images/prod_c004.jpg', imageSec: null,
     },
@@ -58,6 +62,7 @@ const DB = (() => {
       id: 'l001', collectionId: 'lembrancinhas', name: 'Mini Cítrus',
       price: 45.00, description: 'A fragrância perfeita para presentear. Pequena, mas com toda a essência da Pulo da Gata.',
       olfactiveFamily: 'citrico', notes: 'Laranja Doce, Lima, Cedro',
+      topNotes: 'Laranja Doce, Lima', middleNotes: 'Gengibre', baseNotes: 'Cedro, Almíscar',
       burnTime: '20–25 horas', vessel: 'Mini Pote de Vidro', weight: '80g',
       featured: true, active: true, image: 'assets/images/prod_l001.jpg', imageSec: null,
     },
@@ -65,6 +70,7 @@ const DB = (() => {
       id: 'l002', collectionId: 'lembrancinhas', name: 'Florzinha',
       price: 48.00, description: 'Uma pequena celebração da natureza. Ideal para casamentos, batizados e momentos especiais.',
       olfactiveFamily: 'floral', notes: 'Jasmim, Peônia, Almíscar Branco',
+      topNotes: 'Pera, Maçã Verde', middleNotes: 'Jasmim, Peônia', baseNotes: 'Almíscar Branco',
       burnTime: '22–28 horas', vessel: 'Mini Pote de Cerâmica', weight: '85g',
       featured: true, active: true, image: 'assets/images/prod_c002.jpg', imageSec: null,
     },
@@ -72,6 +78,7 @@ const DB = (() => {
       id: 'l003', collectionId: 'lembrancinhas', name: 'Dulce Ambar',
       price: 52.00, description: 'Doce e acolhedor como um abraço. Perfeito para lembranças de momentos únicos.',
       olfactiveFamily: 'oriental', notes: 'Baunilha, Âmbar, Tonka, Caramelo',
+      topNotes: 'Amêndoa Doce', middleNotes: 'Caramelo, Fava Tonka', baseNotes: 'Baunilha, Âmbar',
       burnTime: '20–25 horas', vessel: 'Mini Pote Dourado', weight: '90g',
       featured: false, active: true, image: 'assets/images/prod_l001.jpg', imageSec: null,
     },
@@ -80,6 +87,7 @@ const DB = (() => {
       id: 'p001', collectionId: 'potes', name: 'Grand Âmbar',
       price: 245.00, description: 'O nosso maior formato, para quem quer que a experiência dure ainda mais. Uma obra de arte para o lar.',
       olfactiveFamily: 'amadeirado', notes: 'Âmbar, Oud, Sândalo, Patchouli Escuro',
+      topNotes: 'Especiarias Quentes', middleNotes: 'Oud, Resinas', baseNotes: 'Âmbar, Sândalo, Patchouli',
       burnTime: '90–100 horas', vessel: 'Pote de Cerâmica Preta Artesanal', weight: '500g',
       featured: true, active: true, image: 'assets/images/col_potes.jpg', imageSec: null,
     },
@@ -87,6 +95,7 @@ const DB = (() => {
       id: 'p002', collectionId: 'potes', name: 'Terra Cotta',
       price: 195.00, description: 'A rusticidade do barro encontra a sofisticação das notas aromáticas mais nobres.',
       olfactiveFamily: 'amadeirado', notes: 'Vetiver, Patchouli, Cedro, Terra Molhada',
+      topNotes: 'Folhas de Figo, Laranja Amarga', middleNotes: 'Terra Molhada, Lírio', baseNotes: 'Vetiver, Patchouli, Cedro',
       burnTime: '75–85 horas', vessel: 'Pote de Cerâmica Terracota', weight: '400g',
       featured: false, active: true, image: 'assets/images/col_potes.jpg', imageSec: null,
     },
@@ -95,6 +104,7 @@ const DB = (() => {
       id: 'n001', collectionId: 'natal', name: 'Noite de Neve',
       price: 175.00, description: 'O Natal em estado puro. Canela, cravo e notas aquáticas que evocam noites frias e aconchegantes.',
       olfactiveFamily: 'oriental', notes: 'Canela, Cravo, Pinho, Almíscar Aquático, Baunilha',
+      topNotes: 'Pinho Congelado, Acorde Aquático', middleNotes: 'Canela, Cravo', baseNotes: 'Baunilha, Almíscar',
       burnTime: '60–70 horas', vessel: 'Pote de Vidro com Tampa Dourada', weight: '300g',
       featured: true, active: true, image: 'assets/images/col_natal.jpg', imageSec: null,
     },
@@ -102,9 +112,27 @@ const DB = (() => {
       id: 'n002', collectionId: 'natal', name: 'Resina de Ouro',
       price: 190.00, description: 'Incenso e mirra reimaginados para o Natal contemporâneo. Um presente de luxo.',
       olfactiveFamily: 'oriental', notes: 'Incenso, Mirra, Âmbar, Ouro Líquido',
+      topNotes: 'Pimenta Rosa, Cítricos', middleNotes: 'Incenso, Olíbano', baseNotes: 'Mirra, Âmbar, Mel',
       burnTime: '65–75 horas', vessel: 'Pote de Vidro Dourado Fosco', weight: '320g',
       featured: true, active: true, image: 'assets/images/col_natal.jpg', imageSec: null,
     },
+    // Acessórios para Upsell
+    {
+      id: 'a001', collectionId: 'acessorios', name: 'Fósforos Longos de Luxo',
+      price: 35.00, description: 'Caixa elegante com 50 fósforos longos, perfeitos para acender suas velas até o final sem queimar os dedos.',
+      olfactiveFamily: 'n/a', notes: 'Acessório',
+      topNotes: '-', middleNotes: '-', baseNotes: '-',
+      burnTime: '-', vessel: 'Caixa Preta com Detalhes em Ouro', weight: '50g',
+      featured: false, active: true, image: 'assets/images/placeholder.jpg', imageSec: null,
+    },
+    {
+      id: 'a002', collectionId: 'acessorios', name: 'Aparador de Pavio',
+      price: 85.00, description: 'Ferramenta essencial em aço inoxidável fosco para manter a queima da sua vela limpa e prolongada.',
+      olfactiveFamily: 'n/a', notes: 'Acessório',
+      topNotes: '-', middleNotes: '-', baseNotes: '-',
+      burnTime: '-', vessel: 'Metal Fosco Escuro', weight: '120g',
+      featured: false, active: true, image: 'assets/images/placeholder.jpg', imageSec: null,
+    }
   ];
 
   const SEED_COLLECTIONS = [
@@ -112,6 +140,7 @@ const DB = (() => {
     { id: 'lembrancinhas', name: 'Lembrancinhas', description: 'Pequenos presentes, grandes memórias',   image: 'assets/images/col_lembrancinhas.jpg', active: true },
     { id: 'potes',         name: 'Potes',         description: 'Arte artesanal em cerâmica',             image: 'assets/images/col_potes.jpg',         active: true },
     { id: 'natal',         name: 'Natal',         description: 'Edição especial de fim de ano',          image: 'assets/images/col_natal.jpg',         active: true },
+    { id: 'acessorios',    name: 'Acessórios',    description: 'Rituais completos de luz',               image: 'assets/images/placeholder.jpg',       active: true },
   ];
 
   // Slots de mídia do site — chave → label legível
@@ -142,17 +171,56 @@ const DB = (() => {
   };
 
   // ── INIT ────────────────────────────────────────────
-  const init = () => {
-    const p = get(KEYS.products);
-    if (!p || p.length === 0) set(KEYS.products, SEED_PRODUCTS);
+  const init = async () => {
+    // Forçando reset temporário
+    // resetSeed();
     
-    const c = get(KEYS.collections);
-    if (!c || c.length === 0) set(KEYS.collections, SEED_COLLECTIONS);
+    if (!localStorage.getItem(KEYS.products)) {
+      set(KEYS.products, SEED_PRODUCTS);
+    }
+    if (!localStorage.getItem(KEYS.collections)) {
+      set(KEYS.collections, SEED_COLLECTIONS);
+    }
+    if (!localStorage.getItem(KEYS.financial)) {
+      set(KEYS.financial, { suppliers: [], materials: [], productCosts: [] });
+    }
     
+    // Background Sync with Firebase (if active)
+    try {
+      const { db, collection, getDocs, onSnapshot } = await import('./firebase-config.js');
+      const snap = await getDocs(collection(db, 'products'));
+      if (!snap.empty) {
+        const firestoreProducts = [];
+        snap.forEach(doc => firestoreProducts.push({ id: doc.id, ...doc.data() }));
+        set(KEYS.products, firestoreProducts);
+      }
+      
+      // Sync de Chat em Tempo Real
+      onSnapshot(collection(db, 'chats'), (snapshot) => {
+        const data = get(KEYS.chat) || {};
+        let updated = false;
+        snapshot.forEach(doc => {
+          const remoteConv = doc.data();
+          const localConv = data[remoteConv.clientId];
+          // Atualiza localmente se for mais novo ou não existir
+          if (!localConv || new Date(remoteConv.lastUpdated) >= new Date(localConv.lastUpdated)) {
+            data[remoteConv.clientId] = remoteConv;
+            updated = true;
+          }
+        });
+        if (updated) {
+          set(KEYS.chat, data);
+          window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { sync: true } }));
+        }
+      });
+      
+    } catch (e) {
+      console.log('Firebase Sync: Firestore não configurado ou indisponível. Usando fallback local.');
+    }
+
     if (!get(KEYS.company))     set(KEYS.company,     SEED_COMPANY);
     if (!get(KEYS.admin))       set(KEYS.admin,       SEED_ADMIN);
     if (!get(KEYS.cart))        set(KEYS.cart,        []);
-    if (!get(KEYS.financial))   set(KEYS.financial,   { suppliers: [], materials: [], productCosts: [] });
     if (!get(KEYS.media))       set(KEYS.media,       {});
     if (!get(KEYS.crm))         set(KEYS.crm,         { clientes: [], pedidos: [] });
     if (!get(KEYS.calendar))    set(KEYS.calendar,    { events: [] });
@@ -163,8 +231,7 @@ const DB = (() => {
     set(KEYS.products,    SEED_PRODUCTS);
     set(KEYS.collections, SEED_COLLECTIONS);
     set(KEYS.company,     SEED_COMPANY);
-    set(KEYS.cart,        []);
-    toast('Banco de dados limpo!');
+    // Não vamos resetar o carrinho para não perder itens do cliente
   };
 
   // ── PRODUCTS ───────────────────────────────────────
@@ -176,12 +243,24 @@ const DB = (() => {
     byId:          id => products.all().find(p => p.id === id) || null,
     featured:      () => products.active().filter(p => p.featured),
     byFamily:      family => family === 'todos' ? products.active() : products.active().filter(p => p.olfactiveFamily === family),
-    save: product => {
+    save: async product => {
       const all = products.all();
       const idx = all.findIndex(p => p.id === product.id);
+      
+      if (!product.id) product.id = uid(); // Garantia de ID
+      
       if (idx >= 0) all[idx] = product;
-      else all.push({ ...product, id: uid() });
+      else all.push(product);
+      
       set(KEYS.products, all);
+      
+      // Firebase Sync
+      try {
+        const { db, doc, setDoc } = await import('./firebase-config.js');
+        await setDoc(doc(db, 'products', product.id), product);
+      } catch (err) {
+        console.warn('Firebase Sync falhou no save. Usando apenas localStorage.', err);
+      }
     },
     remove: id => set(KEYS.products, products.all().filter(p => p.id !== id)),
     toggleActive: id => {
@@ -256,6 +335,7 @@ const DB = (() => {
           unreadClient: true
         };
         set(KEYS.chat, data);
+        chat.syncFirebase(data[clientId]);
       }
       return data[clientId];
     },
@@ -274,14 +354,33 @@ const DB = (() => {
       data[clientId] = conv;
       set(KEYS.chat, data);
       window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { clientId } }));
+      chat.syncFirebase(conv);
     },
     markAsRead: (clientId, by) => {
       const data = chat.getAll();
       if (data[clientId]) {
-        if (by === 'admin') data[clientId].unreadAdmin = false;
-        if (by === 'client') data[clientId].unreadClient = false;
-        set(KEYS.chat, data);
-        window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { clientId } }));
+        let changed = false;
+        if (by === 'admin' && data[clientId].unreadAdmin) {
+          data[clientId].unreadAdmin = false;
+          changed = true;
+        }
+        if (by === 'client' && data[clientId].unreadClient) {
+          data[clientId].unreadClient = false;
+          changed = true;
+        }
+        if (changed) {
+          set(KEYS.chat, data);
+          window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { clientId } }));
+          chat.syncFirebase(data[clientId]);
+        }
+      }
+    },
+    syncFirebase: async (conv) => {
+      try {
+        const { db, doc, setDoc } = await import('./firebase-config.js');
+        await setDoc(doc(db, 'chats', conv.clientId), conv);
+      } catch (err) {
+        console.warn('Firebase Sync falhou no chat.', err);
       }
     }
   };
@@ -391,7 +490,7 @@ const DB = (() => {
         financial.costs.byProduct(productId).reduce((sum, c) => sum + (c.totalCost || 0), 0),
       marginForProduct: productId => {
         const product = products.byId(productId);
-        if (!product) return 0;
+        if (!product) return null;
         const cost = financial.costs.totalForProduct(productId);
         return cost > 0 ? ((product.price - cost) / product.price * 100).toFixed(1) : null;
       },
@@ -404,44 +503,63 @@ const DB = (() => {
   const crm = {
     get: () => get(KEYS.crm) || { clientes: [], pedidos: [] },
     getLoggedClient: () => {
-      const id = sessionStorage.getItem('pdg_client_session');
-      return id ? crm.clientes.byId(id) : null;
+      const data = localStorage.getItem('pdg_client_session');
+      return data ? JSON.parse(data) : null;
     },
-    setLoggedClient: (id) => {
-      if (id) sessionStorage.setItem('pdg_client_session', id);
-      else sessionStorage.removeItem('pdg_client_session');
+    setLoggedClient: (clientObj) => {
+      if (clientObj) localStorage.setItem('pdg_client_session', JSON.stringify(clientObj));
+      else localStorage.removeItem('pdg_client_session');
     },
     getDiscountForNivel: (nivel) => NIVEL_DISCOUNT[nivel] || 0,
     auth: {
-      login: (email, password) => {
-        const clients = crm.clientes.all();
-        const client = clients.find(c => c.email === email && c.password === btoa(password));
-        if (client) {
-          crm.setLoggedClient(client.id);
-          return { success: true, client };
+      login: async (email, password) => {
+        try {
+          const { auth, signInWithEmailAndPassword, db, doc, getDoc } = await import('./firebase-config.js');
+          const userCredential = await signInWithEmailAndPassword(auth, email, password);
+          const user = userCredential.user;
+          const docRef = doc(db, 'clientes', user.uid);
+          const docSnap = await getDoc(docRef);
+          let clientData = null;
+          if (docSnap.exists()) {
+             clientData = docSnap.data();
+          } else {
+             clientData = { id: user.uid, name: email.split('@')[0], email: email, nivel: 'basico' };
+          }
+          crm.setLoggedClient(clientData);
+          return { success: true, client: clientData };
+        } catch (error) {
+          return { success: false, message: 'Email ou senha incorretos.' };
         }
-        return { success: false, message: 'Email ou senha incorretos.' };
       },
-      register: (userData) => {
-        const clients = crm.clientes.all();
-        if (clients.find(c => c.email === userData.email)) {
-          return { success: false, message: 'Email já cadastrado.' };
+      register: async (userData) => {
+        try {
+          const { auth, createUserWithEmailAndPassword, db, doc, setDoc } = await import('./firebase-config.js');
+          const userCredential = await createUserWithEmailAndPassword(auth, userData.email, userData.password);
+          const user = userCredential.user;
+          
+          const newClient = {
+            id: user.uid,
+            name: userData.name,
+            email: userData.email,
+            phone: userData.phone || '',
+            nivel: 'basico'
+          };
+          
+          await setDoc(doc(db, 'clientes', user.uid), newClient);
+          crm.setLoggedClient(newClient);
+          return { success: true, client: newClient };
+        } catch (error) {
+          let msg = 'Erro ao criar conta.';
+          if (error.code === 'auth/email-already-in-use') msg = 'Email já cadastrado.';
+          else if (error.code === 'auth/weak-password') msg = 'Senha muito fraca.';
+          return { success: false, message: msg };
         }
-        const newClient = {
-          id: uid(),
-          name: userData.name,
-          email: userData.email,
-          phone: userData.phone || '',
-          password: btoa(userData.password),
-          nivel: 'basico'
-        };
-        const d = crm.get();
-        d.clientes.push(newClient);
-        set(KEYS.crm, d);
-        crm.setLoggedClient(newClient.id);
-        return { success: true, client: newClient };
       },
-      logout: () => {
+      logout: async () => {
+        try {
+          const { auth, signOut } = await import('./firebase-config.js');
+          await signOut(auth);
+        } catch(e) {}
         crm.setLoggedClient(null);
       }
     },

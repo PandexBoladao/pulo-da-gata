@@ -81,15 +81,6 @@ function toast(msg) {
   el._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-// ── HELPER: Upload de imagem genérico ───────────────────
-function readImageFile(inputEl, onLoad) {
-  const file = inputEl.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => onLoad(e.target.result);
-  reader.readAsDataURL(file);
-}
-
 // ══════════════════════════════════════════════════════════
 // PRODUTOS
 // ══════════════════════════════════════════════════════════
@@ -272,21 +263,44 @@ function openProductModal(id = null) {
   window._editImgSec  = p?.imageSec || null;
 }
 
-function handleProductImageUpload(e, type) {
+async function handleProductImageUpload(e, type) {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const src = ev.target.result;
-    if (type === 'main') {
-      window._editImgMain = src;
-      document.getElementById('imgMainPreview').innerHTML = `<img class="upload-preview" src="${src}">`;
-    } else {
-      window._editImgSec = src;
-      document.getElementById('imgSecPreview').innerHTML = `<img class="upload-preview" src="${src}">`;
-    }
+  
+  const fallbackToBase64 = () => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const src = ev.target.result;
+      if (type === 'main') {
+        window._editImgMain = src;
+        document.getElementById('imgMainPreview').innerHTML = `<img class="upload-preview" src="${src}">`;
+      } else {
+        window._editImgSec = src;
+        document.getElementById('imgSecPreview').innerHTML = `<img class="upload-preview" src="${src}">`;
+      }
+    };
+    reader.readAsDataURL(file);
   };
-  reader.readAsDataURL(file);
+
+  try {
+    toast('Enviando imagem...');
+    const { storage, ref, uploadBytes, getDownloadURL } = await import('../js/firebase-config.js');
+    const fileRef = ref(storage, 'products/' + Date.now() + '_' + file.name);
+    const snapshot = await uploadBytes(fileRef, file);
+    const url = await getDownloadURL(snapshot.ref);
+    
+    if (type === 'main') {
+      window._editImgMain = url;
+      document.getElementById('imgMainPreview').innerHTML = `<img class="upload-preview" src="${url}">`;
+    } else {
+      window._editImgSec = url;
+      document.getElementById('imgSecPreview').innerHTML = `<img class="upload-preview" src="${url}">`;
+    }
+    toast('Imagem enviada com sucesso!');
+  } catch (err) {
+    console.warn('Firebase Storage falhou ou não configurado. Usando fallback local (Base64).', err);
+    fallbackToBase64();
+  }
 }
 
 function saveProduct(e, id) {
@@ -409,16 +423,34 @@ function openCollectionModal(id = null) {
   window._editColImage = c?.image || null;
 }
 
-function handleCollectionImageUpload(e) {
+async function handleCollectionImageUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    window._editColImage = ev.target.result;
-    document.getElementById('colImgPreview').innerHTML =
-      `<img class="upload-preview" src="${ev.target.result}">`;
+  
+  const fallbackToBase64 = () => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      window._editColImage = ev.target.result;
+      document.getElementById('colImgPreview').innerHTML =
+        `<img class="upload-preview" src="${ev.target.result}">`;
+    };
+    reader.readAsDataURL(file);
   };
-  reader.readAsDataURL(file);
+
+  try {
+    toast('Enviando imagem...');
+    const { storage, ref, uploadBytes, getDownloadURL } = await import('../js/firebase-config.js');
+    const fileRef = ref(storage, 'collections/' + Date.now() + '_' + file.name);
+    const snapshot = await uploadBytes(fileRef, file);
+    const url = await getDownloadURL(snapshot.ref);
+    
+    window._editColImage = url;
+    document.getElementById('colImgPreview').innerHTML = `<img class="upload-preview" src="${url}">`;
+    toast('Imagem enviada com sucesso!');
+  } catch (err) {
+    console.warn('Firebase Storage falhou. Usando fallback Base64.', err);
+    fallbackToBase64();
+  }
 }
 
 function saveCollection(e, id) {
@@ -505,7 +537,6 @@ function renderMediaSlots(containerId, keys, customSlots = null) {
 }
 
 function getProductFallbackImage(key) {
-  // Tenta resolver imagem de produto a partir da chave prod_main_ID ou prod_sec_ID
   const mainMatch = key.match(/^prod_main_(.+)$/);
   const secMatch  = key.match(/^prod_sec_(.+)$/);
   if (mainMatch) { const p = DB.products.byId(mainMatch[1]); return p?.image    || null; }
@@ -513,36 +544,39 @@ function getProductFallbackImage(key) {
   return null;
 }
 
-function handleMediaUpload(e, slotKey) {
+async function handleMediaUpload(e, slotKey) {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    DB.media.set(slotKey, ev.target.result);
-
-    // Se for imagem de produto, sincroniza também no produto
+  
+  const finalizeUpload = (src) => {
+    DB.media.set(slotKey, src);
     const mainMatch = slotKey.match(/^prod_main_(.+)$/);
     const secMatch  = slotKey.match(/^prod_sec_(.+)$/);
-    if (mainMatch) {
-      const p = DB.products.byId(mainMatch[1]);
-      if (p) { p.image    = ev.target.result; DB.products.save(p); }
-    }
-    if (secMatch) {
-      const p = DB.products.byId(secMatch[1]);
-      if (p) { p.imageSec = ev.target.result; DB.products.save(p); }
-    }
-
-    // Se for capa de coleção, sincroniza no DB de coleções
+    if (mainMatch) { const p = DB.products.byId(mainMatch[1]); if (p) { p.image = src; DB.products.save(p); } }
+    if (secMatch) { const p = DB.products.byId(secMatch[1]); if (p) { p.imageSec = src; DB.products.save(p); } }
     const colMatch = slotKey.match(/^col_(.+)$/);
-    if (colMatch) {
-      const c = DB.collections.byId(colMatch[1]);
-      if (c) { c.image = ev.target.result; DB.collections.save(c); }
-    }
-
+    if (colMatch) { const c = DB.collections.byId(colMatch[1]); if (c) { c.image = src; DB.collections.save(c); } }
     renderMedia();
     toast('Imagem atualizada com sucesso!');
   };
-  reader.readAsDataURL(file);
+
+  const fallbackToBase64 = () => {
+    const reader = new FileReader();
+    reader.onload = ev => finalizeUpload(ev.target.result);
+    reader.readAsDataURL(file);
+  };
+
+  try {
+    toast('Enviando imagem...');
+    const { storage, ref, uploadBytes, getDownloadURL } = await import('../js/firebase-config.js');
+    const fileRef = ref(storage, 'media/' + slotKey + '_' + Date.now() + '_' + file.name);
+    const snapshot = await uploadBytes(fileRef, file);
+    const url = await getDownloadURL(snapshot.ref);
+    finalizeUpload(url);
+  } catch (err) {
+    console.warn('Firebase Storage falhou. Usando fallback Base64.', err);
+    fallbackToBase64();
+  }
 }
 
 function resetMedia(slotKey) {
@@ -797,7 +831,7 @@ function renderClientes() {
   if (!body) return;
   const clientes = DB.crm.clientes.all();
   if (!clientes.length) {
-    body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-faint)">Nenhum cliente cadastrado</td></tr>';
+    body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-faint)">Nenhum cliente cadastrado</td></tr>';
     return;
   }
   let html = '';
@@ -984,7 +1018,7 @@ function savePedido(e, clientId) {
   const prio = document.getElementById('pPriority').value;
   const discountType = document.getElementById('pDiscountType').value;
   const discountVal = parseFloat(document.getElementById('pDiscountVal').value) || 0;
-  
+
   const pedido = DB.crm.pedidos.save({ clientId, description: desc, deliveryDate: date, priority: prio, status: 'novo', discountType: discountType, discount: discountVal });
 
   if (date) {
@@ -1014,9 +1048,7 @@ function changeMonth(dir) {
   renderCalendar();
 }
 
-// ── Datas Comerciais Brasileiras ──────────────────────────
 function getCommercialDates(year) {
-  // Calcula a Páscoa pelo algoritmo de Butcher
   function easter(y) {
     const a = y % 19, b = Math.floor(y / 100), c = y % 100;
     const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
@@ -1024,73 +1056,58 @@ function getCommercialDates(year) {
     const i = Math.floor(c / 4), k = c % 4;
     const l = (32 + 2*e + 2*i - h - k) % 7;
     const m = Math.floor((a + 11*h + 22*l) / 451);
-    const month = Math.floor((h + l - 7*m + 114) / 31); // 1-indexed
+    const month = Math.floor((h + l - 7*m + 114) / 31);
     const day   = ((h + l - 7*m + 114) % 31) + 1;
-    return { month: month - 1, day }; // month 0-indexed
+    return { month: month - 1, day };
   }
 
-  // Domingo da Páscoa
   const { month: eMo, day: eDa } = easter(year);
   const easterDate = new Date(year, eMo, eDa);
 
-  // Dia das Mães = 2º domingo de maio
   function nthWeekday(nth, weekday, mo, yr) {
     const d = new Date(yr, mo, 1);
     const diff = (weekday - d.getDay() + 7) % 7;
     d.setDate(1 + diff + (nth - 1) * 7);
     return d.getDate();
   }
-  const diasDasMaes   = nthWeekday(2, 0, 4, year); // 2º Dom de Maio
-  const diasDasPais   = nthWeekday(2, 0, 7, year); // 2º Dom de Agosto
-  const diasDosProfessores = 15; // 15/out fixo
+  const diasDasMaes = nthWeekday(2, 0, 4, year);
+  const diasDasPais = nthWeekday(2, 0, 7, year);
 
-  function fmt(mo, da) {
+  function fmtDate(mo, da) {
     return `${year}-${String(mo+1).padStart(2,'0')}-${String(da).padStart(2,'0')}`;
   }
 
   const offset = (days) => {
     const d = new Date(easterDate);
     d.setDate(d.getDate() + days);
-    return fmt(d.getMonth(), d.getDate());
+    return fmtDate(d.getMonth(), d.getDate());
   };
 
   return [
-    // ── Janeiro ──────────────────────────────────────────
-    { date: fmt(0,  1),  emoji: '🎉', label: 'Ano Novo',            type: 'feriado'   },
-    // ── Fevereiro / Março (carnaval é variável) ───────────
+    { date: fmtDate(0,  1),  emoji: '🎉', label: 'Ano Novo',            type: 'feriado'   },
     { date: offset(-48), emoji: '🎭', label: 'Carnaval',            type: 'comercial'  },
     { date: offset(-47), emoji: '🎭', label: 'Carnaval',            type: 'comercial'  },
-    // ── Páscoa ────────────────────────────────────────────
     { date: offset(-2),  emoji: '✝️',  label: 'Sexta-feira Santa',   type: 'feriado'   },
     { date: offset(0),   emoji: '🐣', label: 'Páscoa',              type: 'comercial'  },
-    // ── Abril ────────────────────────────────────────────
-    { date: fmt(3,  21), emoji: '⚔️',  label: 'Tiradentes',         type: 'feriado'   },
-    // ── Maio ─────────────────────────────────────────────
-    { date: fmt(4,   1), emoji: '👷', label: 'Dia do Trabalho',     type: 'feriado'   },
-    { date: fmt(4, diasDasMaes), emoji: '💐', label: 'Dia das Mães ❤️',   type: 'comercial'  },
-    // ── Junho ─────────────────────────────────────────────
-    { date: fmt(5,  12), emoji: '💕', label: 'Dia dos Namorados',   type: 'comercial'  },
-    { date: fmt(5,  13), emoji: '🎪', label: 'Santo Antônio',       type: 'feriado'   },
-    { date: fmt(5,  24), emoji: '🎆', label: 'São João',            type: 'feriado'   },
-    // ── Julho ─────────────────────────────────────────────
-    { date: fmt(6,  26), emoji: '👴', label: 'Dia dos Avós',        type: 'comercial'  },
-    // ── Agosto ────────────────────────────────────────────
-    { date: fmt(7, diasDasPais), emoji: '👔', label: 'Dia dos Pais ❤️', type: 'comercial' },
-    // ── Setembro ──────────────────────────────────────────
-    { date: fmt(8,   7), emoji: '🇧🇷', label: 'Independência',      type: 'feriado'   },
-    { date: fmt(8,  15), emoji: '🌸', label: 'Dia do Cliente',      type: 'comercial'  },
-    // ── Outubro ───────────────────────────────────────────
-    { date: fmt(9,  12), emoji: '👶', label: 'Dia das Crianças',    type: 'comercial'  },
-    { date: fmt(9,  15), emoji: '📚', label: 'Dia dos Professores', type: 'comercial'  },
-    // ── Novembro ──────────────────────────────────────────
-    { date: fmt(10,  2), emoji: '🕯️', label: 'Finados',             type: 'feriado'   },
-    { date: fmt(10, 15), emoji: '🗳️', label: 'Proclamação da Rep.', type: 'feriado'   },
-    { date: fmt(10, 20), emoji: '✊', label: 'Consciência Negra',   type: 'feriado'   },
-    // ── Dezembro ──────────────────────────────────────────
-    { date: fmt(11, 20), emoji: '🎄', label: 'Semana do Natal',     type: 'comercial'  },
-    { date: fmt(11, 24), emoji: '🌟', label: 'Véspera de Natal',    type: 'comercial'  },
-    { date: fmt(11, 25), emoji: '🎅', label: 'Natal',               type: 'comercial'  },
-    { date: fmt(11, 31), emoji: '🥂', label: 'Réveillon',           type: 'comercial'  },
+    { date: fmtDate(3,  21), emoji: '⚔️',  label: 'Tiradentes',         type: 'feriado'   },
+    { date: fmtDate(4,   1), emoji: '👷', label: 'Dia do Trabalho',     type: 'feriado'   },
+    { date: fmtDate(4, diasDasMaes), emoji: '💐', label: 'Dia das Mães ❤️',   type: 'comercial'  },
+    { date: fmtDate(5,  12), emoji: '💕', label: 'Dia dos Namorados',   type: 'comercial'  },
+    { date: fmtDate(5,  13), emoji: '🎪', label: 'Santo Antônio',       type: 'feriado'   },
+    { date: fmtDate(5,  24), emoji: '🎆', label: 'São João',            type: 'feriado'   },
+    { date: fmtDate(6,  26), emoji: '👴', label: 'Dia dos Avós',        type: 'comercial'  },
+    { date: fmtDate(7, diasDasPais), emoji: '👔', label: 'Dia dos Pais ❤️', type: 'comercial' },
+    { date: fmtDate(8,   7), emoji: '🇧🇷', label: 'Independência',      type: 'feriado'   },
+    { date: fmtDate(8,  15), emoji: '🌸', label: 'Dia do Cliente',      type: 'comercial'  },
+    { date: fmtDate(9,  12), emoji: '👶', label: 'Dia das Crianças',    type: 'comercial'  },
+    { date: fmtDate(9,  15), emoji: '📚', label: 'Dia dos Professores', type: 'comercial'  },
+    { date: fmtDate(10,  2), emoji: '🕯️', label: 'Finados',             type: 'feriado'   },
+    { date: fmtDate(10, 15), emoji: '🗳️', label: 'Proclamação da Rep.', type: 'feriado'   },
+    { date: fmtDate(10, 20), emoji: '✊', label: 'Consciência Negra',   type: 'feriado'   },
+    { date: fmtDate(11, 20), emoji: '🎄', label: 'Semana do Natal',     type: 'comercial'  },
+    { date: fmtDate(11, 24), emoji: '🌟', label: 'Véspera de Natal',    type: 'comercial'  },
+    { date: fmtDate(11, 25), emoji: '🎅', label: 'Natal',               type: 'comercial'  },
+    { date: fmtDate(11, 31), emoji: '🥂', label: 'Réveillon',           type: 'comercial'  },
   ];
 }
 
@@ -1107,7 +1124,7 @@ function renderCalendar() {
 
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  
+
   const now = new Date();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
@@ -1131,8 +1148,7 @@ function renderCalendar() {
     html += `<div class="calendar-day inactive"></div>`;
   }
   grid.innerHTML = html;
-  
-  // ── Datas comerciais (renderizadas primeiro, abaixo do número) ──
+
   const commercialDates = getCommercialDates(year);
   commercialDates.forEach(cd => {
     const cont = document.getElementById(`calev-${cd.date}`);
@@ -1145,7 +1161,6 @@ function renderCalendar() {
     }
   });
 
-  // ── Eventos do usuário ──────────────────────────────────
   const events = DB.calendar.events.all();
   events.forEach(ev => {
     const cont = document.getElementById(`calev-${ev.date}`);
@@ -1179,7 +1194,7 @@ function openEventModal(id = null, defaultDate = '') {
 
   const title = ev ? 'Editar Tarefa' : 'Nova Tarefa / Evento';
   const initialDate = ev?.date || defaultDate || '';
-  
+
   openModal(`
     <h2 class="admin-modal__title">${title}</h2>
     <form onsubmit="saveEvent(event, '${id || ''}')">
@@ -1269,7 +1284,6 @@ function renderMensagens() {
   const listContainer = document.getElementById('adminChatList');
   if (!listContainer) return;
 
-  // Ordenar por lastUpdated
   const chatsArr = Object.values(allChats).sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated));
 
   if (chatsArr.length === 0) {
@@ -1281,7 +1295,6 @@ function renderMensagens() {
 
   let html = '';
   chatsArr.forEach(c => {
-    // Busca nome do cliente
     let clientName = 'Visitante';
     const crmClient = DB.crm.clientes.byId(c.clientId);
     if (crmClient) clientName = crmClient.name;
@@ -1289,9 +1302,9 @@ function renderMensagens() {
     const isActive = activeChatId === c.clientId ? 'background:rgba(200, 146, 42, 0.1); border-left:3px solid var(--gold);' : '';
     const isUnread = c.unreadAdmin ? '<span style="background:var(--gold);width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;"></span>' : '';
     const lastMsg = c.messages[c.messages.length - 1];
-    
+
     html += `
-      <div style="padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); cursor:pointer; ${isActive}" onclick="openAdminChat('${c.clientId}')">
+      <div style="padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); cursor:pointer; ${isActive}" data-client-id="${c.clientId}" onclick="openAdminChat('${c.clientId}')">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
           <strong style="color:var(--white);">${isUnread}${clientName}</strong>
         </div>
@@ -1305,7 +1318,14 @@ function renderMensagens() {
   listContainer.innerHTML = html;
 
   if (activeChatId) {
-    openAdminChat(activeChatId);
+    const conv = DB.chat.getAll()[activeChatId];
+    if (conv) {
+      openAdminChat(activeChatId);
+    } else {
+      activeChatId = null;
+      document.getElementById('adminChatEmpty').classList.remove('hidden');
+      document.getElementById('adminChatActive').classList.add('hidden');
+    }
   } else {
     document.getElementById('adminChatEmpty').classList.remove('hidden');
     document.getElementById('adminChatActive').classList.add('hidden');
@@ -1317,13 +1337,13 @@ function openAdminChat(clientId) {
   DB.chat.markAsRead(clientId, 'admin');
   updateAdminUnreadBadge();
 
-  // Re-renderiza a lista para atualizar estado ativo/lido
+  // Re-renderiza a lista para atualizar estado ativo/lido usando dataset
   const listContainer = document.getElementById('adminChatList');
   const items = listContainer.children;
   for (let i = 0; i < items.length; i++) {
     items[i].style.background = '';
     items[i].style.borderLeft = '';
-    if (items[i].getAttribute('onclick').includes(clientId)) {
+    if (items[i].dataset.clientId === clientId) {
       items[i].style.background = 'rgba(200, 146, 42, 0.1)';
       items[i].style.borderLeft = '3px solid var(--gold)';
       const dot = items[i].querySelector('span[style*="width:8px"]');
@@ -1341,13 +1361,13 @@ function openAdminChat(clientId) {
 
   const conv = DB.chat.getConversation(clientId);
   const body = document.getElementById('adminChatBody');
-  
+
   body.innerHTML = conv.messages.map(m => {
     const time = new Date(m.timestamp).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     let align = 'flex-start';
     let bg = '#1f1d1a';
     let color = 'var(--white)';
-    
+
     if (m.sender === 'admin') {
       align = 'flex-end';
       bg = 'rgba(200, 146, 42, 0.15)';
@@ -1370,9 +1390,9 @@ function openAdminChat(clientId) {
     const input = document.getElementById('adminChatInput');
     const text = input.value.trim();
     if (!text) return;
-    
+
     DB.chat.sendMessage(clientId, 'admin', text);
     input.value = '';
-    renderMensagens(); // Re-renderiza para atualizar lista (nova mensagem topo) e chat
+    renderMensagens();
   };
 }

@@ -5,23 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contato — Pulo da Gata</title>
   <meta name="description" content="Entre em contato com a Pulo da Gata para atendimento personalizado, pedidos especiais e mais.">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/components.css?v=2">
-  <link rel="stylesheet" href="css/chat.css">
-  <link rel="stylesheet" href="css/contato.css">
+  <link rel="stylesheet" href="css/global.css?v=1787773744196">
+  <link rel="stylesheet" href="css/components.css?v=1787773744196">
+  <link rel="stylesheet" href="css/chat.css?v=1787773744196">
+  <link rel="stylesheet" href="css/contato.css?v=1787773744196">
 </head>
 <body>
   <div id="navbarMount"></div>
 
   <!-- HERO -->
   <section class="page-hero contato-hero">
-    <div class="page-hero__bg" style="background: radial-gradient(ellipse at center, rgba(200,146,42,0.08) 0%, transparent 70%), var(--bg);"></div>
+    <div class="page-hero__bg bg-radial-gold"></div>
     <div class="container">
-      <div class="page-hero__content" style="text-align:center; width:100%;">
-        <p class="t-subtitle">Atendimento Exclusivo</p>
-        <h1 class="t-headline" style="margin-top:1rem;">Bespoke Service</h1>
-        <p class="t-body" style="max-width:500px; margin: 1.5rem auto 0;">
+      <div class="page-hero__content text-center w-100">
+        <p class="t-subtitle" id="heroLabel">Atendimento</p>
+        <h1 class="t-headline mt-1">Bespoke Service</h1>
+        <p class="t-body max-w-500 mt-1-5 mx-auto">
           Cada pedido é único. Nossa equipe está pronta para criar uma experiência
           personalizada para você ou presentear alguém especial.
         </p>
@@ -36,7 +35,7 @@
 
         <!-- Form -->
         <div class="contato-form-wrap reveal">
-          <p class="t-subtitle" style="margin-bottom:1.5rem;">Envie sua Mensagem</p>
+          <p class="t-subtitle mb-1-5">Envie sua Mensagem</p>
           <form id="contatoForm" class="contato-form" onsubmit="handleContato(event)">
             <div class="form-row">
               <div class="form-group">
@@ -70,7 +69,7 @@
               <textarea id="contatoMsg" class="form-input form-textarea" rows="5"
                 placeholder="Conte-nos sobre seu pedido, evento ou dúvida..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-gold-fill" style="width:100%; justify-content:center; margin-top:0.5rem;">
+            <button type="submit" class="btn btn-gold-fill w-100 justify-center mt-0-5">
               Enviar Mensagem →
             </button>
           </form>
@@ -79,7 +78,7 @@
         <!-- Info -->
         <div class="contato-info reveal">
           <div class="contato-info__card">
-            <p class="t-subtitle" style="margin-bottom:1.5rem;">Informações</p>
+            <p class="t-subtitle mb-1-5">Informações</p>
             <div class="contato-info__item">
               <div class="contato-info__icon">📧</div>
               <div>
@@ -104,14 +103,14 @@
 
             <div class="contato-promise">
               <div class="divider"></div>
-              <p class="t-subtitle" style="margin: 1.5rem 0 1rem;">Nossa Promessa</p>
+              <p class="t-subtitle my-1-5-1">Nossa Promessa</p>
               <p class="t-body">Respondemos em até 24h. Cada pedido recebe atenção individual e dedicada.</p>
             </div>
           </div>
 
           <div class="contato-collections">
-            <p class="contato-info__label" style="margin-bottom:1rem;">Nossas Coleções</p>
-            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <p class="contato-info__label mb-1">Nossas Coleções</p>
+            <div class="flex-col gap-0-5">
               <a href="catalogo.html?col=classica" class="contato-collection-link">Clássica →</a>
               <a href="catalogo.html?col=lembrancinhas" class="contato-collection-link">Lembrancinhas →</a>
               <a href="catalogo.html?col=potes" class="contato-collection-link">Potes →</a>
