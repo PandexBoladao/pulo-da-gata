@@ -25,7 +25,7 @@ function initCatalogPage() {
   // Read URL params
   const params = new URLSearchParams(window.location.search);
   const col    = params.get('col');
-  if (col && COLLECTION_NAMES[col]) {
+  if (col && _colNames[col]) {
     activeCollection = col;
     if (col === 'natal') {
       window.applyNatalTheme();

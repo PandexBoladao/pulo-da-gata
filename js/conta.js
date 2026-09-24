@@ -132,17 +132,22 @@ async function handleLogout() {
   setTimeout(() => location.reload(), 800);
 }
 
-function handleAdminLogin(e) {
+async function handleAdminLogin(e) {
   e.preventDefault();
   const user = document.getElementById('adminUser').value.trim();
   const pass = document.getElementById('adminPassword').value;
 
-  if (DB.admin.checkPassword(user, pass)) {
-    DB.admin.login();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+  if(btn) { btn.textContent = 'Aguarde...'; btn.disabled = true; }
+
+  const res = await DB.admin.login(user, pass);
+  if (res.success) {
     window.location.href = 'admin/dashboard.html';
   } else {
-    showToast('Usuário ou senha de administrador incorretos.');
+    showToast(res.message || 'Usuário ou senha de administrador incorretos.');
     document.getElementById('adminPassword').value = '';
     document.getElementById('adminPassword').focus();
+    if(btn) { btn.textContent = originalText; btn.disabled = false; }
   }
 }

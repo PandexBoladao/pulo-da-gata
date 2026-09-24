@@ -263,44 +263,45 @@ function openProductModal(id = null) {
   window._editImgSec  = p?.imageSec || null;
 }
 
+async function compressImageToBase64(file, maxWidth = 800, maxHeight = 800, quality = 0.7) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+        if (width > height) {
+          if (width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+        } else {
+          if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 async function handleProductImageUpload(e, type) {
   const file = e.target.files[0];
   if (!file) return;
+  toast('Processando imagem...');
+  const base64 = await compressImageToBase64(file);
   
-  const fallbackToBase64 = () => {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const src = ev.target.result;
-      if (type === 'main') {
-        window._editImgMain = src;
-        document.getElementById('imgMainPreview').innerHTML = `<img class="upload-preview" src="${src}">`;
-      } else {
-        window._editImgSec = src;
-        document.getElementById('imgSecPreview').innerHTML = `<img class="upload-preview" src="${src}">`;
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  try {
-    toast('Enviando imagem...');
-    const { storage, ref, uploadBytes, getDownloadURL } = await import('../js/firebase-config.js');
-    const fileRef = ref(storage, 'products/' + Date.now() + '_' + file.name);
-    const snapshot = await uploadBytes(fileRef, file);
-    const url = await getDownloadURL(snapshot.ref);
-    
-    if (type === 'main') {
-      window._editImgMain = url;
-      document.getElementById('imgMainPreview').innerHTML = `<img class="upload-preview" src="${url}">`;
-    } else {
-      window._editImgSec = url;
-      document.getElementById('imgSecPreview').innerHTML = `<img class="upload-preview" src="${url}">`;
-    }
-    toast('Imagem enviada com sucesso!');
-  } catch (err) {
-    console.warn('Firebase Storage falhou ou não configurado. Usando fallback local (Base64).', err);
-    fallbackToBase64();
+  if (type === 'main') {
+    window._editImgMain = base64;
+    document.getElementById('imgMainPreview').innerHTML = `<img class="upload-preview" src="${base64}">`;
+  } else {
+    window._editImgSec = base64;
+    document.getElementById('imgSecPreview').innerHTML = `<img class="upload-preview" src="${base64}">`;
   }
+  toast('Imagem carregada com sucesso!');
 }
 
 function saveProduct(e, id) {
@@ -426,31 +427,11 @@ function openCollectionModal(id = null) {
 async function handleCollectionImageUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
-  
-  const fallbackToBase64 = () => {
-    const reader = new FileReader();
-    reader.onload = ev => {
-      window._editColImage = ev.target.result;
-      document.getElementById('colImgPreview').innerHTML =
-        `<img class="upload-preview" src="${ev.target.result}">`;
-    };
-    reader.readAsDataURL(file);
-  };
-
-  try {
-    toast('Enviando imagem...');
-    const { storage, ref, uploadBytes, getDownloadURL } = await import('../js/firebase-config.js');
-    const fileRef = ref(storage, 'collections/' + Date.now() + '_' + file.name);
-    const snapshot = await uploadBytes(fileRef, file);
-    const url = await getDownloadURL(snapshot.ref);
-    
-    window._editColImage = url;
-    document.getElementById('colImgPreview').innerHTML = `<img class="upload-preview" src="${url}">`;
-    toast('Imagem enviada com sucesso!');
-  } catch (err) {
-    console.warn('Firebase Storage falhou. Usando fallback Base64.', err);
-    fallbackToBase64();
-  }
+  toast('Processando imagem...');
+  const base64 = await compressImageToBase64(file);
+  window._editColImage = base64;
+  document.getElementById('colImgPreview').innerHTML = `<img class="upload-preview" src="${base64}">`;
+  toast('Imagem carregada com sucesso!');
 }
 
 function saveCollection(e, id) {
@@ -560,23 +541,9 @@ async function handleMediaUpload(e, slotKey) {
     toast('Imagem atualizada com sucesso!');
   };
 
-  const fallbackToBase64 = () => {
-    const reader = new FileReader();
-    reader.onload = ev => finalizeUpload(ev.target.result);
-    reader.readAsDataURL(file);
-  };
-
-  try {
-    toast('Enviando imagem...');
-    const { storage, ref, uploadBytes, getDownloadURL } = await import('../js/firebase-config.js');
-    const fileRef = ref(storage, 'media/' + slotKey + '_' + Date.now() + '_' + file.name);
-    const snapshot = await uploadBytes(fileRef, file);
-    const url = await getDownloadURL(snapshot.ref);
-    finalizeUpload(url);
-  } catch (err) {
-    console.warn('Firebase Storage falhou. Usando fallback Base64.', err);
-    fallbackToBase64();
-  }
+  toast('Processando imagem...');
+  const base64 = await compressImageToBase64(file, 1200, 1200, 0.8);
+  finalizeUpload(base64);
 }
 
 function resetMedia(slotKey) {

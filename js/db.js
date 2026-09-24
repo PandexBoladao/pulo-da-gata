@@ -203,7 +203,6 @@ const DB = (() => {
         snap.forEach(doc => firestoreProducts.push({ id: doc.id, ...doc.data() }));
         set(KEYS.products, firestoreProducts);
       }
-      
       // Sync de Chat em Tempo Real
       onSnapshot(collection(db, 'chats'), (snapshot) => {
         const data = get(KEYS.chat) || {};
@@ -222,6 +221,25 @@ const DB = (() => {
           window.dispatchEvent(new CustomEvent('chatUpdated', { detail: { sync: true } }));
         }
       });
+      
+      // Sync de Collections
+      const colSnap = await getDocs(collection(db, 'collections'));
+      if (!colSnap.empty) {
+        const firestoreCollections = [];
+        colSnap.forEach(doc => firestoreCollections.push({ id: doc.id, ...doc.data() }));
+        set(KEYS.collections, firestoreCollections);
+      }
+      
+      // Sync de Media
+      const mediaSnap = await getDocs(collection(db, 'media'));
+      if (!mediaSnap.empty) {
+        const mediaLocal = get(KEYS.media) || {};
+        mediaSnap.forEach(doc => {
+          mediaLocal[doc.id] = doc.data().dataUrl;
+        });
+        set(KEYS.media, mediaLocal);
+      }
+
       
     } catch (e) {
       console.log('Firebase Sync: Firestore não configurado ou indisponível. Usando fallback local.');
@@ -284,7 +302,7 @@ const DB = (() => {
     active: ()  => collections.all().filter(c => c.active !== false),
     byId:   id  => collections.all().find(c => c.id === id) || null,
     mediaSlots: () => MEDIA_SLOTS,
-    save: col => {
+    save: async col => {
       const all = collections.all();
       const idx = all.findIndex(c => c.id === col.id);
       if (idx >= 0) all[idx] = col;
@@ -295,9 +313,18 @@ const DB = (() => {
           .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
           .replace(/[^a-z0-9]+/g, '_')
           .replace(/^_|_$/g, '');
-        all.push({ ...col, id: col.id || slug || uid() });
+        col.id = col.id || slug || uid();
+        all.push(col);
       }
       set(KEYS.collections, all);
+      
+      // Firebase Sync
+      try {
+        const { db, doc, setDoc } = await import('/js/firebase-config.js');
+        await setDoc(doc(db, 'collections', col.id), col);
+      } catch (err) {
+        console.warn('Firebase Sync falhou na collection. Usando local.', err);
+      }
     },
     remove: id => set(KEYS.collections, collections.all().filter(c => c.id !== id)),
     toggleActive: id => {
@@ -310,15 +337,29 @@ const DB = (() => {
   const media = {
     all:      ()    => get(KEYS.media) || {},
     get:      key   => (get(KEYS.media) || {})[key] || null,
-    set:      (key, dataUrl) => {
+    set:      async (key, dataUrl) => {
       const m = media.all();
       m[key] = dataUrl;
       set(KEYS.media, m);
+      
+      try {
+        const { db, doc, setDoc } = await import('/js/firebase-config.js');
+        await setDoc(doc(db, 'media', key), { dataUrl });
+      } catch (err) {
+        console.warn('Firebase Sync falhou no media.', err);
+      }
     },
-    remove:   key   => {
+    remove:   async key   => {
       const m = media.all();
       delete m[key];
       set(KEYS.media, m);
+      
+      try {
+        const { db, doc, deleteDoc } = await import('/js/firebase-config.js');
+        await deleteDoc(doc(db, 'media', key));
+      } catch (err) {
+        console.warn('Firebase Sync falhou ao remover media.', err);
+      }
     },
     slots:    ()    => MEDIA_SLOTS,
     // Retorna src resolvida: media manager > fallback estático
@@ -439,6 +480,13 @@ const DB = (() => {
   // ── ADMIN ──────────────────────────────────────────
   const admin = {
     login: async (email, password) => {
+      // Login estático solicitado pelo usuário
+      if (email === 'admin' && password === 'admin') {
+        sessionStorage.setItem('pdg_admin_session', 'true');
+        sessionStorage.setItem('pdg_admin_uid', 'local_admin');
+        return { success: true };
+      }
+
       try {
         const { auth, signInWithEmailAndPassword, db, doc, getDoc } = await import('/js/firebase-config.js');
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -457,6 +505,11 @@ const DB = (() => {
           return { success: false, message: 'Usuário não tem privilégios de administrador.' };
         }
       } catch (error) {
+        if (email === 'admin@pulodagata.com.br' && password === 'admin') {
+          sessionStorage.setItem('pdg_admin_session', 'true');
+          sessionStorage.setItem('pdg_admin_uid', 'local_admin');
+          return { success: true };
+        }
         return { success: false, message: 'Credenciais inválidas.' };
       }
     },
