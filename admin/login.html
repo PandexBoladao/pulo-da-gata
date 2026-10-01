@@ -141,8 +141,6 @@
   <script src="../js/db.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Força reset do admin seed para garantir credenciais atualizadas
-      localStorage.removeItem('pdg_admin');
       DB.init();
       if (DB.admin.isLoggedIn()) window.location.href = 'dashboard.html';
     });

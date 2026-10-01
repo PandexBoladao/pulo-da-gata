@@ -8,6 +8,8 @@ const fmt = {
   currency: v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v || 0),
 };
 
+const e = (str) => DB.escapeHTML ? DB.escapeHTML(str) : (str ? String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) : '');
+
 // ── AUTH ────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   DB.init();
@@ -990,7 +992,8 @@ function savePedido(e, clientId) {
 
   if (date) {
     const c = DB.crm.clientes.byId(clientId);
-    DB.calendar.events.save({ id: 'ped_' + pedido.id, title: `${c.name} - ${desc}`, date: date, priority: prio, isAuto: true, refId: pedido.id });
+    const clientName = c ? c.name : 'Cliente';
+    DB.calendar.events.save({ id: 'ped_' + pedido.id, title: `${clientName} - ${desc}`, date: date, priority: prio, isAuto: true, refId: pedido.id });
   }
   toast('Pedido registrado!');
   openClientModal(clientId);
@@ -1268,7 +1271,7 @@ function renderMensagens() {
 
     const isActive = activeChatId === c.clientId ? 'background:rgba(200, 146, 42, 0.1); border-left:3px solid var(--gold);' : '';
     const isUnread = c.unreadAdmin ? '<span style="background:var(--gold);width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;"></span>' : '';
-    const lastMsg = c.messages[c.messages.length - 1];
+    const lastMsg = c.messages && c.messages.length ? c.messages[c.messages.length - 1] : { sender: '', text: 'Sem mensagens' };
 
     html += `
       <div style="padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); cursor:pointer; ${isActive}" data-client-id="${c.clientId}" onclick="openAdminChat('${c.clientId}')">
@@ -1276,7 +1279,7 @@ function renderMensagens() {
           <strong style="color:var(--white);">${isUnread}${clientName}</strong>
         </div>
         <div style="color:var(--text-muted); font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-          ${lastMsg.sender === 'admin' ? 'Você: ' : ''}${lastMsg.text}
+          ${lastMsg.sender === 'admin' ? 'Você: ' : ''}${lastMsg.text || ''}
         </div>
       </div>
     `;
@@ -1343,7 +1346,7 @@ function openAdminChat(clientId) {
 
     return `
       <div style="align-self:${align}; background:${bg}; color:${color}; padding:0.8rem 1rem; border-radius:8px; max-width:80%;">
-        <div style="font-size:0.9rem; line-height:1.4;">${m.text.replace(/\n/g, '<br>')}</div>
+        <div style="font-size:0.9rem; line-height:1.4;">${(m.text || '').replace(/\n/g, '<br>')}</div>
         <div style="font-size:0.65rem; color:var(--text-muted); margin-top:4px; text-align:right;">${time}</div>
       </div>
     `;
